@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9f1239">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="炎性肌病评估">
+<link rel="manifest" href="/manifest.json">
+<title>特发性炎性肌病 MMT-8 &amp; IMACS / TIS 评估</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23be123c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white'%3E💪%3C/text%3E%3C/svg%3E">
+<style>
+  .app{
+    --p:#be123c; --p2:#e11d48; --pl:#ffe4e6;
+    --a:#4338ca; --al:#eef2ff;
+    --bg:#f8f4f6; --card:#ffffff; --line:#ece3e7;
+    --tx:#24151b; --mute:#6d5a62; --faint:#a39199;
+    --g:#16a34a; --gl:#e7f7ec; --y:#ca8a04; --yl:#fdf6dc;
+    --o:#ea580c; --ol:#fdeee4; --r:#dc2626; --rl:#fde8e8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.5;background:#f8f4f6}
+  body.lock{overflow:hidden}
+  .app{max-width:560px;margin:0 auto;background:var(--bg);color:var(--tx);min-height:100vh;position:relative;padding-bottom:calc(154px + env(safe-area-inset-bottom))}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  input,select{font:inherit;color:var(--tx)}
+  [hidden]{display:none!important}
+
+  /* 置顶 6 栏全局切换条 */
+  .gnav{position:sticky;top:0;z-index:30;background:rgba(56,12,26,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(6px + env(safe-area-inset-top)) 4px 6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .gnav a{display:flex;align-items:center;justify-content:center;gap:1px;padding:7px 1px;border-radius:8px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.76);text-decoration:none;white-space:nowrap;letter-spacing:-.2px}
+  .gnav a.on{background:#fff;color:var(--p);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+  .hero{background:linear-gradient(135deg,#881337 0%,#be123c 54%,#f43f5e 100%);color:#fff;padding:16px 18px 54px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-40px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.09)}
+  .hero h1{margin:0;font-size:19.5px;font-weight:700;letter-spacing:.3px}
+  .hero p{margin:4px 0 0;font-size:13px;opacity:.9}
+  .hero .badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);padding:4px 10px;border-radius:999px;font-size:12px}
+  .wrap{padding:0 14px;margin-top:-38px;position:relative;z-index:1}
+
+  .card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(80,15,35,.06);margin-bottom:12px;overflow:hidden}
+  .card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px;width:100%;text-align:left}
+  .card-h .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;min-width:0}
+  .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--pl);flex:none}
+  .sub{font-size:12px;color:var(--mute);font-weight:400}
+  .chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--pl);color:var(--p);white-space:nowrap;font-weight:600;flex:none}
+  .chip.zero{background:#f3ecef;color:var(--faint);font-weight:500}
+  .caret{transition:transform .2s;color:var(--faint);font-size:12px;flex:none}
+  .collapsed .caret{transform:rotate(-90deg)}
+
+  .secswitch{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 2px 10px rgba(80,15,35,.06);gap:4px}
+  .secswitch button{flex:1;padding:9px 4px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mute);transition:all .15s;text-align:center;white-space:nowrap}
+  .secswitch button.on{background:var(--p);color:#fff;box-shadow:0 2px 6px rgba(190,18,60,.25)}
+
+  .form{padding:0 16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form label{display:block;font-size:12px;color:var(--mute)}
+  .form input,.form select{width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fcf9fa;outline:none;font-size:14px;appearance:none;-webkit-appearance:none}
+  .form input:focus,.form select:focus{border-color:var(--p2);background:#fff}
+  .form .full{grid-column:1/-1}
+
+  /* MMT-8 mode & SVG body map */
+  .mmt-top{padding:0 16px 10px;display:flex;flex-direction:column;gap:8px}
+  .seg{display:flex;background:#f3ecef;border-radius:10px;padding:3px;gap:3px}
+  .seg button{flex:1;padding:6px 4px;border-radius:8px;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+  .seg button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .figwrap{padding:2px 10px 6px;background:linear-gradient(180deg,#fff9fa 0%,#fff 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fig-hdr{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mute);padding:4px 6px 2px;font-weight:600}
+  svg.mfig{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .mp{cursor:pointer;transition:opacity .15s}
+  .mp:active{opacity:.72}
+  .mp . dot{transition:fill .15s,stroke .15s}
+  .mlegend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:11.5px;color:var(--mute);padding:4px 8px 6px}
+  .mlegend span{display:inline-flex;align-items:center;gap:4px}
+  .ldot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .tapnote{margin:2px 6px 4px;padding:6px 10px;border-radius:9px;background:#faf3f5;font-size:12px;color:var(--mute);text-align:center}
+  .qbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:#fdfafb;border-bottom:1px solid var(--line)}
+  .qbar button{font-size:12px;padding:5px 10px;border-radius:8px;background:#f3ecef;color:var(--tx);font-weight:600}
+  .qbar button.pri{background:var(--pl);color:var(--p)}
+  .qbar button:active{opacity:.8}
+
+  /* MMT-8 rows */
+  .mrow{padding:12px 16px;border-top:1px solid var(--line);transition:background .25s}
+  .mrow:first-of-type{border-top:0}
+  .mrow.flash{background:#fff1f2}
+  .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mnm{font-weight:700;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+  .mtag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:5px;font-weight:600;background:var(--pl);color:var(--p);white-space:nowrap}
+  .mtag.ax{background:#eef2ff;color:#4338ca}
+  .mtag.ds{background:#f1f5f9;color:#475569}
+  .mval{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#f3ecef;color:var(--mute);white-space:nowrap;flex:none}
+  .mval.set{background:var(--pl);color:var(--p)}
+  .mpos{font-size:12.5px;color:var(--mute);margin:3px 0 8px;line-height:1.45}
+  .siderow{margin-top:7px}
+  .sidelbl{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:4px}
+  .nrs{display:grid;grid-template-columns:repeat(11,1fr);gap:3.5px}
+  .nrs button{height:35px;border-radius:8px;border:1.5px solid var(--line);background:#fcf9fa;font-size:13px;font-weight:700;color:var(--tx);padding:0;transition:all .12s}
+  .nrs button:active{transform:scale(.94)}
+  .nrs button.on{color:#fff;border-color:transparent;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+  .kdesc{font-size:11.5px;color:var(--mute);margin-top:5px;display:flex;justify-content:space-between;gap:6px}
+  .kdesc b{color:var(--tx)}
+
+  /* IMACS & Lab inputs */
+  .fld{padding:12px 16px;border-top:1px solid var(--line)}
+  .fld:first-of-type{border-top:0}
+  .fld .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .fld .nm{font-weight:600;font-size:14.5px;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+  .fld .q{font-size:12px;color:var(--mute);margin-top:2px}
+  .numbox{display:flex;align-items:center;gap:5px;flex:none}
+  .numbox input{width:76px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:#fcf9fa;text-align:right;font-size:15px;font-weight:600;outline:none}
+  .numbox input:focus{border-color:var(--p2);background:#fff}
+  .numbox .u{font-size:12px;color:var(--mute);min-width:28px}
+  .clr{width:26px;height:26px;border-radius:50%;background:#f3ecef;color:var(--mute);font-size:13px;flex:none}
+  input[type=range]{width:100%;margin:9px 0 0;accent-color:var(--p);height:26px}
+  .rlab{display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
+
+  .subdrawer{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:#fdfafb;overflow:hidden}
+  .subbtn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--p)}
+  .subbody{padding:6px 12px 11px;border-top:1px solid var(--line)}
+  .orgrow{padding:7px 0;border-top:1px dashed var(--line)}
+  .orgrow:first-child{border-top:0}
+  .orgtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+  .orgsub{font-size:11.5px;color:var(--mute);margin:1px 0 4px}
+  .haqrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px}
+  .haqrow:first-child{border-top:0}
+  .haqbtns{display:flex;gap:3px;flex:none}
+  .haqbtns button{padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--mute)}
+  .haqbtns button.on{background:var(--p);border-color:var(--p);color:#fff}
+
+  .epills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+  .epills button{font-size:12px;padding:5px 9px;border-radius:8px;background:#f3ecef;color:var(--mute);font-weight:600;border:1px solid transparent}
+  .epills button.on{background:var(--pl);color:var(--p);border-color:#fda4af}
+  .enzgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .enzgrid label{font-size:12px;color:var(--mute);display:block}
+  .enzgrid input{width:100%;margin-top:3px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#fcf9fa;font-size:14px;font-weight:600;outline:none}
+  .hint-box{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff1f2;color:#9f1239;font-size:12px;line-height:1.48}
+
+  /* TIS baseline grid */
+  .tisgrid{padding:4px 16px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tbox{border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fcf9fa}
+  .tbox .tk{font-size:12px;font-weight:600;color:var(--tx);display:flex;justify-content:space-between;gap:4px}
+  .tbox .tk small{color:var(--faint);font-weight:500}
+  .tbox .trow{display:flex;align-items:center;gap:6px;margin-top:5px}
+  .tbox input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;font-weight:600;outline:none}
+  .tbox input:focus{border-color:var(--p2)}
+  .tbox .tpt{font-size:11.5px;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between}
+  .tis-sum{margin:0 16px 14px;padding:11px 13px;border-radius:12px;background:linear-gradient(90deg,#fff1f2,#ffe4e6);display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+  .notice{display:flex;gap:10px;padding:12px 14px;background:#fff;border-radius:14px;font-size:12.5px;color:var(--mute);margin-bottom:12px;box-shadow:0 2px 10px rgba(80,15,35,.05)}
+  .notice b{color:var(--tx)}
+
+  /* bottom dual scorebar */
+  .scorebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:540px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(80,15,35,.18);display:flex;align-items:center;padding:9px 10px;gap:7px;z-index:20}
+  .sbox{min-width:58px;height:48px;padding:3px 6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;flex:none;transition:background .2s}
+  .sbox small{font-size:9.5px;font-weight:700;opacity:.92;line-height:1;letter-spacing:.2px;white-space:nowrap}
+  .sbox b{font-size:16.5px;font-weight:800;line-height:1.15;margin-top:2px;white-space:nowrap}
+  .sb-info{flex:1;min-width:0;padding:0 2px}
+  .sb-l{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-s{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .btn{background:var(--p);color:#fff;padding:11px 13px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap}
+  .btn:active{opacity:.85}
+  .btn.ghost{background:var(--pl);color:var(--p)}
+  .btn.line{background:#fff;color:var(--tx);border:1px solid var(--line)}
+
+  .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;z-index:21}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--faint);gap:2px}
+  .tab svg{width:22px;height:22px}
+  .tab.on{color:var(--p);font-weight:600}
+
+  /* result sheet */
+  .mask{position:fixed;inset:0;background:rgba(35,10,20,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+  .mask.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:560px;max-height:92vh;background:var(--bg);border-radius:22px 22px 0 0;z-index:41;transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  .sheet.show{transform:translate(-50%,0)}
+  .sheet-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px}
+  .grab{width:40px;height:4px;border-radius:4px;background:#dccfd4;margin:8px auto 0}
+  .sheet-b{overflow-y:auto;padding:4px 14px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  .x{width:32px;height:32px;border-radius:50%;background:#efe6ea;display:grid;place-items:center;font-size:16px;color:var(--mute)}
+
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .rcard{background:#fff;border-radius:16px;padding:14px 11px 13px;text-align:center;box-shadow:0 2px 10px rgba(80,15,35,.06)}
+  .rcard .rk{font-size:12px;color:var(--mute);font-weight:600}
+  .rcard .rv{font-size:32px;font-weight:800;line-height:1.15;margin:5px 0 2px}
+  .rcard .rm{font-size:11.5px;color:var(--faint)}
+  .rcard .rl{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+  .mini-g{margin:10px 2px 0;position:relative}
+  .mini-g .bars{display:flex;gap:2px;height:7px}
+  .mini-g .bars div{flex:1;border-radius:3px}
+  .mini-g .lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);margin-top:3px}
+
+  .sec{padding:14px 16px}
+  .sec h3{margin:0 0 9px;font-size:15px;display:flex;align-items:center;gap:6px}
+  .advice{font-size:13.5px;line-height:1.62;padding:11px 13px;border-radius:12px}
+  .alert{margin-top:9px;padding:10px 12px;border-radius:10px;background:var(--rl);color:#991b1b;font-size:12.8px;line-height:1.55}
+  .kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px}
+  .kv:first-of-type{border-top:0}
+  .kv .l{color:var(--mute);min-width:0}
+  .kv>b,.kv>span:last-child{white-space:nowrap;flex-shrink:0}
+  .sysbar{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+  .sysbar .n{width:116px;flex:none;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sysbar .tr{flex:1;height:8px;background:#f3ecef;border-radius:6px;overflow:hidden}
+  .sysbar .tr i{display:block;height:100%;background:var(--p2);border-radius:6px}
+  .sysbar .pt{width:48px;text-align:right;font-weight:700;flex:none;white-space:nowrap}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+  .actions .btn{text-align:center}
+  .disc{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.6;padding:6px 8px 4px}
+
+  /* history */
+  .hrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+  .hrow:first-child{border-top:0}
+  .hpair{display:flex;gap:5px;flex:none}
+  .hnum{min-width:48px;height:44px;padding:0 5px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;line-height:1.1}
+  .hnum small{font-size:9px;font-weight:600;opacity:.9}
+  .hm{flex:1;min-width:0}
+  .hm .a{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+  .hm .b{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .empty{padding:36px 20px;text-align:center;color:var(--faint);font-size:14px}
+  .empty .e{font-size:38px;margin-bottom:8px}
+  .trend svg{display:block;width:100%;height:auto}
+  .filter{padding:0 16px 10px}
+  .filter select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fcf9fa;font-size:14px}
+
+  /* guide */
+  .g p{margin:0 0 10px;font-size:14px;color:#332229;line-height:1.7}
+  .g ul{margin:0 0 10px;padding-left:18px;font-size:14px;color:#332229;line-height:1.7}
+  .formula{background:#fbf4f6;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.7;margin-bottom:10px;font-family:ui-monospace,Menlo,monospace;color:#681229;word-break:break-word}
+  .lvtable{width:100%;border-collapse:collapse;font-size:12.5px}
+  .lvtable td,.lvtable th{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+  .lvtable th{font-weight:600;color:var(--mute);font-size:11.5px;background:#fdfafb}
+  .dotc{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+  .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:rgba(42,14,24,.92);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:all .2s;max-width:82%;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .quick{display:flex;gap:8px;padding:0 0 12px}
+  .quick .btn{flex:1;padding:10px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="gnav" aria-label="量表切换">
+    <a data-slug="">🏠 总览</a>
+    <a data-slug="sledai">🦋 狼疮</a>
+    <a data-slug="das28">✋ 类风湿</a>
+    <a data-slug="sjogren">💧 干燥</a>
+    <a data-slug="asdas">🦴 强直</a>
+    <a class="on" data-slug="myositis">💪 肌病</a>
+  </nav>
+
+<!-- ================= 评估页 ================= -->
+<section id="view-assess">
+  <div class="hero">
+    <h1>特发性炎性肌病综合评估</h1>
+    <p>MMT-8 肌力 · IMACS/MYOACT 活动度 · ACR/EULAR TIS</p>
+    <span class="badge">💪 人体 8 肌群点选 + 肌外系统 + 2016 TIS 疗效总分</span>
+  </div>
+  <div class="wrap">
+
+    <div class="secswitch" id="secSwitch">
+      <button class="on" data-sec="full">综合评估</button>
+      <button data-sec="mmt">仅 MMT-8 肌力</button>
+      <button data-sec="tis">仅 TIS 疗效</button>
+    </div>
+
+    <!-- 患者信息 -->
+    <div class="card" id="patientCard">
+      <button class="card-h" id="patientToggle" type="button">
+        <span class="t"><span class="ico">👤</span><span>患者信息与抗体亚型 <span class="sub">（选填）</span></span></span>
+        <span class="caret">▼</span>
+      </button>
+      <div class="form" id="patientForm">
+        <label>患者姓名<input id="f_name" placeholder="请输入姓名" autocomplete="off"></label>
+        <label>病历号/ID<input id="f_id" placeholder="病历号" autocomplete="off"></label>
+        <label>性别<select id="f_sex"><option value="">请选择</option><option>女</option><option>男</option></select></label>
+        <label>年龄<input id="f_age" type="number" inputmode="numeric" placeholder="岁"></label>
+        <label>临床亚型<select id="f_sub">
+          <option value="">请选择亚型</option>
+          <option>皮肌炎 (DM)</option>
+          <option>无肌病性皮肌炎 (CADM)</option>
+          <option>抗合成酶综合征 (ASS)</option>
+          <option>免疫介导坏死性肌病 (IMNM)</option>
+          <option>多发性肌炎 (PM)</option>
+          <option>重叠肌炎 (OM)</option>
+          <option>幼年型皮肌炎 (JDM)</option>
+        </select></label>
+        <label>肌炎特异性抗体<select id="f_ab">
+          <option value="">未查 / 阴性</option>
+          <option>抗 MDA5 阳性</option>
+          <option>抗 Jo-1 / 其他合成酶抗体</option>
+          <option>抗 TIF1-γ 阳性</option>
+          <option>抗 NXP2 阳性</option>
+          <option>抗 Mi-2 阳性</option>
+          <option>抗 SAE 阳性</option>
+          <option>抗 HMGCR 阳性</option>
+          <option>抗 SRP 阳性</option>
+          <option>抗 Ro52 / 其他相关性抗体</option>
+        </select></label>
+        <label>评估日期<input id="f_date" type="date"></label>
+        <label>随访阶段<select id="f_stage"><option value="">请选择</option><option>初诊基线</option><option>复诊随访</option></select></label>
+        <label class="full">评估医师<input id="f_doc" placeholder="医师姓名（选填）" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <!-- 1. MMT-8 徒手肌力测试 -->
+    <div class="card" id="mmtCard">
+      <div class="card-h">
+        <span class="t"><span class="ico">💪</span><span>MMT-8 徒手肌力测试<div class="sub" id="mmtSub">Kendall 0–10 分级 · 点击下图肌群或下方数字</div></span></span>
+        <span class="chip zero" id="mmtChip">0/8 项</span>
+      </div>
+      <div class="mmt-top">
+        <div class="seg" id="biSwitch">
+          <button type="button" class="on" data-bi="0">单侧 8 肌群（满分 80）</button>
+          <button type="button" data-bi="1">双侧 15 项（满分 150）</button>
+        </div>
+      </div>
+
+      <!-- 人体 8 肌群解剖示意图 -->
+      <div class="figwrap">
+        <div class="fig-hdr">
+          <span>正面观（中轴 + 6 组肢体肌）</span>
+          <span>背面观（臀大肌）</span>
+        </div>
+        <svg class="mfig" id="muscleSvg" viewBox="0 0 340 242" aria-label="MMT-8 人体八大测试肌群分布图">
+          <!-- 分隔虚线 -->
+          <line x1="196" y1="8" x2="196" y2="234" stroke="#eadde2" stroke-dasharray="3 3"/>
+          <text x="50" y="20" font-size="10" fill="#a39199" font-weight="600">右侧(测)</text>
+          <text x="136" y="20" font-size="10" fill="#a39199" font-weight="600" id="svgLeftLbl">左侧</text>
+          <text x="225" y="20" font-size="10" fill="#a39199" font-weight="600" id="svgBackLeftLbl">左</text>
+          <text x="299" y="20" font-size="10" fill="#a39199" font-weight="600">右(测)</text>
+
+          <!-- 正面人体轮廓 -->
+          <g fill="#f3ecef" stroke="#d8c8cf" stroke-width="1.2">
+            <circle cx="102" cy="25" r="14"/>
+            <rect x="95" y="38" width="14" height="14" rx="4"/>
+            <path d="M72,54 Q102,49 132,54 L126,122 Q102,127 78,122 Z"/>
+            <path d="M70,56 L44,142 L55,146 L77,74 Z"/>
+            <path d="M134,56 L160,142 L149,146 L127,74 Z"/>
+            <path d="M79,122 L73,224 L88,224 L98,136 L106,136 L116,224 L131,224 L125,122 Z"/>
+          </g>
+
+          <!-- 背面人体轮廓 (下半身+躯干) -->
+          <g fill="#f3ecef" stroke="#d8c8cf" stroke-width="1.2">
+            <circle cx="268" cy="26" r="12"/>
+            <path d="M243,46 Q268,42 293,46 L289,118 Q268,122 247,118 Z"/>
+            <path d="M247,118 L242,220 L256,220 L265,138 L271,138 L280,220 L294,220 L289,118 Z"/>
+          </g>
+
+          <!-- 可点击肌群热点层 (由 JS 动态着色与标分) -->
+          <g id="svgHotspots"></g>
+        </svg>
+        <div class="mlegend">
+          <span><i class="ldot" style="background:#16a34a"></i>10 正常</span>
+          <span><i class="ldot" style="background:#ca8a04"></i>7–9 轻度无力</span>
+          <span><i class="ldot" style="background:#ea580c"></i>4–6 中度无力</span>
+          <span><i class="ldot" style="background:#dc2626"></i>0–3 重度无力</span>
+        </div>
+        <div class="tapnote" id="tapNote">👆 点击图中肌群可定位评分 · 优先查受累近端肌，其余点「未填补10」</div>
+      </div>
+
+      <div class="qbar">
+        <button type="button" class="pri" id="mmtFill10">⚡ 未填项补 10 分</button>
+        <button type="button" id="mmtAll10">全部设为 10 分</button>
+        <button type="button" id="mmtSyncLR" hidden>⇄ 右侧同步至左侧</button>
+        <button type="button" id="mmtClear">清空肌力</button>
+      </div>
+
+      <div id="mmtList"></div>
+    </div>
+
+    <!-- 2. IMACS 6 项核心活动度指标 & MYOACT 肌外器官系统 -->
+    <div class="card" id="imacsCard">
+      <div class="card-h">
+        <span class="t"><span class="ico">🩺</span><span>IMACS 核心活动度与肌外受累<div class="sub">国际肌炎评估组 6 项核心集 + MYOACT 系统评分</div></span></span>
+      </div>
+
+      <!-- PhGA -->
+      <div class="fld">
+        <div class="top">
+          <div>
+            <div class="nm">1. 医师总体活动度 PhGA <span class="mtag">权重最高之一</span></div>
+            <div class="q">医师综合判断当前炎性肌病总体活动度（0–10 cm VAS）</div>
+          </div>
+          <div class="numbox">
+            <input id="v_phga" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="0–10">
+            <span class="u">/ 10</span>
+            <button class="clr" type="button" data-clr="phga" aria-label="清空">✕</button>
+          </div>
+        </div>
+        <input id="r_phga" type="range" min="0" max="10" step="0.5" value="0">
+        <div class="rlab"><span>0 无活动</span><span>5 中度活动</span><span>10 极高活动</span></div>
+      </div>
+
+      <!-- PtGA -->
+      <div class="fld">
+        <div class="top">
+          <div>
+            <div class="nm">2. 患者总体活动度 PtGA</div>
+            <div class="q">患者自评当前肌病对自身健康的影响（0–10 cm VAS）</div>
+          </div>
+          <div class="numbox">
+            <input id="v_ptga" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="0–10">
+            <span class="u">/ 10</span>
+            <button class="clr" type="button" data-clr="ptga" aria-label="清空">✕</button>
+          </div>
+        </div>
+        <input id="r_ptga" type="range" min="0" max="10" step="0.5" value="0">
+        <div class="rlab"><span>0 完全良好</span><span>5 中度受限</span><span>10 极度严重</span></div>
+      </div>
+
+      <!-- MMT-8 Sync / Override -->
+      <div class="fld" id="csmMmtRow">
+        <div class="top">
+          <div>
+            <div class="nm">3. 徒手肌力总分 MMT-8 <span class="mtag" id="csmMmtTag">自动同步</span></div>
+            <div class="q" id="csmMmtHint">完成上方 8 肌群点选后自动带入；也可直接输入总分</div>
+          </div>
+          <div class="numbox">
+            <input id="v_mmt_manual" type="number" inputmode="decimal" step="1" min="0" max="80" placeholder="0–80">
+            <span class="u" id="u_mmt_max">/ 80</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extramuscular Global + MYOACT 6 domains -->
+      <div class="fld">
+        <div class="top">
+          <div>
+            <div class="nm">4. 肌外总体活动度 VAS <span class="mtag ax">MDAAT</span></div>
+            <div class="q">除骨骼肌外的全身多器官活动度（皮疹、肺间质病、吞咽等）</div>
+          </div>
+          <div class="numbox">
+            <input id="v_ext" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="0–10">
+            <span class="u">/ 10</span>
+            <button class="clr" type="button" data-clr="ext" aria-label="清空">✕</button>
+          </div>
+        </div>
+        <input id="r_ext" type="range" min="0" max="10" step="0.5" value="0">
+        <div class="rlab"><span>0 无肌外活动</span><span>5 中度肌外受累</span><span>10 危重受累</span></div>
+
+        <div class="subdrawer">
+          <button type="button" class="subbtn" id="myoToggle">
+            <span id="myoBtnTxt">📋 展开 MYOACT 6 大肌外系统明细（皮疹 / 肺 ILD / 吞咽 / 心脏）</span>
+            <span id="myoCaret">▼</span>
+          </button>
+          <div class="subbody" id="myoBody" hidden>
+            <div id="myoList"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px">
+              <span class="sub" id="myoSummary">当前最高受累系统：0 / 10</span>
+              <button type="button" class="chip" id="syncExtFromMyo">填入肌外总体 VAS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HAQ-DI -->
+      <div class="fld">
+        <div class="top">
+          <div>
+            <div class="nm">5. 日常功能障碍指数 HAQ-DI</div>
+            <div class="q">健康评估问卷得分（0.00 = 功能正常，3.00 = 严重失能）</div>
+          </div>
+          <div class="numbox">
+            <input id="v_haq" type="number" inputmode="decimal" step="0.05" min="0" max="3" placeholder="0–3.0">
+            <span class="u">/ 3.0</span>
+            <button class="clr" type="button" data-clr="haq" aria-label="清空">✕</button>
+          </div>
+        </div>
+        <input id="r_haq" type="range" min="0" max="3" step="0.125" value="0">
+        <div class="rlab"><span>0 无困难</span><span>1.5 中度受限</span><span>3.0 无法自理</span></div>
+
+        <div class="subdrawer">
+          <button type="button" class="subbtn" id="haqToggle">
+            <span>🧮 展开 8 类日常动作快速测算 HAQ-DI</span>
+            <span id="haqCaret">▼</span>
+          </button>
+          <div class="subbody" id="haqBody" hidden>
+            <div class="sub" style="margin-bottom:6px">0=无困难 · 1=有些困难 · 2=很困难/需辅具 · 3=无法完成（自动取 8 项均值）</div>
+            <div id="haqList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Muscle Enzyme -->
+      <div class="fld">
+        <div class="top">
+          <div>
+            <div class="nm">6. 最异常血清肌酶 <span class="mtag ds" id="enzMultBadge">未填</span></div>
+            <div class="q">选择基线最异常的 1 项肌酶，自动计算正常上限（ULN）倍数</div>
+          </div>
+        </div>
+        <div class="epills" id="enzPills"></div>
+        <div class="enzgrid">
+          <label>当前实测值（U/L）<input id="v_enz" type="number" inputmode="decimal" min="0" step="any" placeholder="如 680"></label>
+          <label>本院正常上限 ULN（U/L）<input id="v_uln" type="number" inputmode="decimal" min="0.1" step="any" placeholder="正常上限"></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 2016 ACR/EULAR 疗效改善总分 (TIS) -->
+    <div class="card" id="tisCard">
+      <button class="card-h" id="tisToggle" type="button">
+        <span class="t"><span class="ico">📈</span><span>2016 ACR/EULAR 疗效改善总分 (TIS)<div class="sub">复诊对比基线 6 项核心指标 · 满分 100 分</div></span></span>
+        <span class="caret" id="tisCaret">▼</span>
+      </button>
+      <div id="tisBody">
+        <div style="padding:0 16px 10px;display:flex;flex-direction:column;gap:8px">
+          <div class="seg" id="tisAgeSwitch">
+            <button type="button" class="on" data-jdm="0">成人 DM/PM (≥20/40/60)</button>
+            <button type="button" data-jdm="1">幼年 JDM (≥30/45/70)</button>
+          </div>
+          <button class="btn ghost" id="fillBase" type="button" style="width:100%;padding:9px;font-size:13px;text-align:center">📥 一键调取该患者上次保存记录作为基线</button>
+        </div>
+        <div class="tisgrid">
+          <div class="tbox">
+            <div class="tk"><span>基线 PhGA</span><small>最高20分</small></div>
+            <div class="trow"><input id="b_phga" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="0–10"></div>
+            <div class="tpt"><span id="d_phga">待填</span><b id="p_phga">—</b></div>
+          </div>
+          <div class="tbox">
+            <div class="tk"><span>基线 PtGA</span><small>最高10分</small></div>
+            <div class="trow"><input id="b_ptga" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="0–10"></div>
+            <div class="tpt"><span id="d_ptga">待填</span><b id="p_ptga">—</b></div>
+          </div>
+          <div class="tbox">
+            <div class="tk"><span>基线 MMT-8</span><small>最高32.5分</small></div>
+            <div class="trow"><input id="b_mmt" type="number" inputmode="decimal" step="1" min="0" max="150" placeholder="0–80"></div>
+            <div class="tpt"><span id="d_mmt">待填</span><b id="p_mmt">—</b></div>
+          </div>
+          <div class="tbox">
+            <div class="tk"><span>基线肌外 VAS</span><small>最高20分</small></div>
+            <div class="trow"><input id="b_ext" type="number" inputmode="decimal" step="0.5" min="0" max="10" placeholder="0–10"></div>
+            <div class="tpt"><span id="d_ext">待填</span><b id="p_ext">—</b></div>
+          </div>
+          <div class="tbox">
+            <div class="tk"><span>基线 HAQ-DI</span><small>最高10分</small></div>
+            <div class="trow"><input id="b_haq" type="number" inputmode="decimal" step="0.05" min="0" max="3" placeholder="0–3.0"></div>
+            <div class="tpt"><span id="d_haq">待填</span><b id="p_haq">—</b></div>
+          </div>
+          <div class="tbox">
+            <div class="tk"><span id="bEnzLbl">基线 CK</span><small>最高7.5分</small></div>
+            <div class="trow"><input id="b_enz" type="number" inputmode="decimal" step="any" min="0" placeholder="U/L"></div>
+            <div class="tpt"><span id="d_enz">待填</span><b id="p_enz">—</b></div>
+          </div>
+        </div>
+        <div class="tis-sum">
+          <div>
+            <div style="font-size:12px;color:var(--mute);font-weight:600" id="tisSubTxt">输入基线与当前值自动计算 TIS</div>
+            <div style="font-size:14.5px;font-weight:700;margin-top:2px" id="tisGradeTxt">尚未填写基线对比数据</div>
+          </div>
+          <div style="text-align:right;flex:none">
+            <div style="font-size:24px;font-weight:800;color:var(--p);line-height:1" id="tisTotalVal">—</div>
+            <div style="font-size:10.5px;color:var(--mute);margin-top:2px">/ 100 分</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <span>💡</span>
+      <div><b>临床提示：</b>炎性肌病评估需兼顾<b>骨骼肌肌力（MMT-8）</b>与<b>肌外高危器官（肺间质病变 ILD、吞咽困难、心肌受累）</b>；活动性肌无力还需与糖皮质激素性肌病及慢性肌肉萎缩相鉴别。</div>
+    </div>
+
+    <div class="quick">
+      <button class="btn line" id="resetBtn" type="button">↺ 清空重填</button>
+      <button class="btn ghost" id="resultBtn2" type="button">查看评估报告 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 历史记录页 ================= -->
+<section id="view-history" hidden>
+  <div class="hero" style="padding-bottom:44px">
+    <h1>炎性肌病随访记录</h1>
+    <p>保存在本机浏览器，支持患者筛选与肌力/活动度趋势对比</p>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="card-h"><span class="t"><span class="ico">📈</span><span>MMT-8 肌力与活动度/TIS 趋势</span></span><span class="sub" id="trendCount"></span></div>
+      <div class="filter"><select id="patientFilter"><option value="">全部患者</option></select></div>
+      <div class="trend" id="trend" style="padding:0 10px 10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <span class="t"><span class="ico">🗂</span><span>已保存记录</span></span>
+        <button id="clearHist" type="button" style="font-size:12.5px;color:var(--r)">清空全部</button>
+      </div>
+      <div id="histList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 量表说明页 ================= -->
+<section id="view-guide" hidden>
+  <div class="hero" style="padding-bottom:44px">
+    <h1>炎性肌病量表说明</h1>
+    <p>MMT-8 (Kendall) · IMACS 核心集 · 2016 ACR/EULAR TIS</p>
+  </div>
+  <div class="wrap">
+    <div class="card sec g">
+      <h3>💪 MMT-8 徒手肌力测试（Kendall 0–10 分级）</h3>
+      <p>国际肌炎评估和临床研究组（IMACS）验证的简化 8 组肌群测试：包含 <b>1 组中轴肌（颈屈肌）+ 5 组近端肌（三角肌、肱二头肌、臀大肌、臀中肌、股四头肌）+ 2 组远端肌（腕伸肌、踝背屈肌）</b>。单侧（优势侧+颈屈肌）满分 <b>80 分</b>，双侧测试满分 <b>150 分</b>。</p>
+      <table class="lvtable" id="guideKendallTable"></table>
+    </div>
+
+    <div class="card sec g">
+      <h3>📈 2016 ACR/EULAR 肌炎疗效反应标准（TIS）</h3>
+      <p>基于 IMACS 6 项核心指标（CSM）的<b>绝对改善百分比</b>（变化值 ÷ 量表全距 × 100%）按权重赋分相加，总分 <b>0–100 分</b>（肌力 MMT-8 与医师总体 PhGA、肌外活动度权重最高）：</p>
+      <div class="formula">
+        • PhGA / PtGA / 肌外总体 VAS 全距 = 10；HAQ-DI 全距 = 3<br>
+        • MMT-8 全距 = 80（单侧）或 150（双侧）<br>
+        • 肌酶全距：CK = 15×ULN，醛缩酶 = 6×ULN，LDH / AST / ALT = 3×ULN
+      </div>
+      <table class="lvtable">
+        <tr><th>核心指标（最高分）</th><th>绝对改善幅度分层与赋分</th></tr>
+        <tr><td><b>MMT-8 肌力</b><br><span class="sub">最高 32.5 分</span></td><td>恶化至 ≤2%：0 分 · &gt;2–10%：10 分 · &gt;10–20%：20 分 · &gt;20–30%：27.5 分 · &gt;30%：<b>32.5 分</b></td></tr>
+        <tr><td><b>医师总体 PhGA</b><br><span class="sub">最高 20 分</span></td><td>恶化至 ≤5%：0 分 · &gt;5–15%：7.5 分 · &gt;15–25%：15 分 · &gt;25–40%：17.5 分 · &gt;40%：<b>20 分</b></td></tr>
+        <tr><td><b>肌外总体 VAS</b><br><span class="sub">最高 20 分</span></td><td>恶化至 ≤5%：0 分 · &gt;5–15%：7.5 分 · &gt;15–25%：12.5 分 · &gt;25–40%：15 分 · &gt;40%：<b>20 分</b></td></tr>
+        <tr><td><b>患者总体 PtGA</b><br><span class="sub">最高 10 分</span></td><td>恶化至 ≤5%：0 分 · &gt;5–15%：2.5 分 · &gt;15–25%：5 分 · &gt;25–40%：7.5 分 · &gt;40%：<b>10 分</b></td></tr>
+        <tr><td><b>HAQ-DI 功能</b><br><span class="sub">最高 10 分</span></td><td>恶化至 ≤5%：0 分 · &gt;5–15%：5 分 · &gt;15–25%：7.5 分 · &gt;25–40%：7.5 分 · &gt;40%：<b>10 分</b></td></tr>
+        <tr><td><b>最异常肌酶</b><br><span class="sub">最高 7.5 分</span></td><td>恶化至 ≤5%：0 分 · &gt;5–15%：2.5 分 · &gt;15–25%：5 分 · &gt;25–40%：7.5 分 · &gt;40%：<b>7.5 分</b></td></tr>
+      </table>
+      <p style="margin-top:10px;margin-bottom:0"><b>疗效改善分级阈值：</b>成人 DM/PM 为 <b>≥20 轻度改善、≥40 中度改善、≥60 显著改善</b>；幼年型 JDM 为 <b>≥30 轻度、≥45 中度、≥70 显著改善</b>。</p>
+    </div>
+
+    <div class="card sec g">
+      <h3>⚠️ 免责声明</h3>
+      <p style="margin-bottom:0">本工具依据 IMACS、MDAAT (MYOACT) 及 2016 ACR/EULAR 国际标准制作，仅供临床医护人员评估参考，不替代医师综合诊疗判断。所有患者数据仅保存在本地设备中。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 悬浮双指标实时得分栏 -->
+<div class="scorebar" id="scorebar">
+  <div class="sbox" id="sbMmt" style="background:#a39199">
+    <small id="sbMmtLbl">MMT-8</small>
+    <b id="sbMmtVal">—</b>
+  </div>
+  <div class="sbox" id="sbRight" style="background:#a39199">
+    <small id="sbRightLbl">活动/TIS</small>
+    <b id="sbRightVal">—</b>
+  </div>
+  <div class="sb-info">
+    <div class="sb-l" id="sbLine1">请点选肌力或核心指标</div>
+    <div class="sb-s" id="sbLine2">MMT-8 · IMACS · TIS 实时评估</div>
+  </div>
+  <button class="btn" id="resultBtn" type="button">结果</button>
+</div>
+
+<!-- 底部导航 -->
+<nav class="tabbar">
+  <button class="tab on" data-view="assess" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    <span>评估</span>
+  </button>
+  <button class="tab" data-view="history" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+    <span>历史记录</span>
+  </button>
+  <button class="tab" data-view="guide" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span>量表说明</span>
+  </button>
+</nav>
+
+<!-- 评估结果抽屉 -->
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="sheet-h"><b style="font-size:16px">特发性炎性肌病综合评估报告</b><button class="x" id="closeSheet" type="button">✕</button></div>
+  <div class="sheet-b" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  /* ================= 临床常量与标准定义 ================= */
+  var MUSCLES = [
+    {k:'neck',    n:'1. 颈屈肌',     en:'Neck flexors',       cat:'中轴肌', tagCls:'ax', axial:true,  pos:'仰卧位抬头离开床面，抗前额下压阻力（斜角肌/胸锁乳突肌）', spots:[{x:102,y:43,lbl:'颈屈',side:'R'}]},
+    {k:'deltoid', n:'2. 三角肌中束', en:'Deltoid middle',     cat:'近端肌', tagCls:'',   axial:false, pos:'坐位上臂外展 90° 屈肘中立位，抗肱骨远端下压阻力', spots:[{x:68,y:66,lbl:'三角',side:'R'},{x:136,y:66,lbl:'三角',side:'L'}]},
+    {k:'biceps',  n:'3. 肱二头肌',   en:'Biceps brachii',     cat:'近端肌', tagCls:'',   axial:false, pos:'坐位屈肘 90° 前臂旋后，抗前臂远端伸直方向拉力', spots:[{x:56,y:97,lbl:'二头',side:'R'},{x:148,y:97,lbl:'二头',side:'L'}]},
+    {k:'wrist',   n:'4. 腕伸肌',     en:'Wrist extensors',    cat:'远端肌', tagCls:'ds', axial:false, pos:'前臂旋前支撑于桌面，背伸手腕抗手背下压阻力', spots:[{x:43,y:135,lbl:'腕伸',side:'R'},{x:161,y:135,lbl:'腕伸',side:'L'}]},
+    {k:'gmax',    n:'5. 臀大肌',     en:'Gluteus maximus',    cat:'近端肌', tagCls:'',   axial:false, pos:'俯卧位屈膝 90° 后伸髋关节抬大腿，抗大腿后侧下压阻力', spots:[{x:287,y:124,lbl:'臀大',side:'R'},{x:249,y:124,lbl:'臀大',side:'L'}]},
+    {k:'gmed',    n:'6. 臀中肌',     en:'Gluteus medius',     cat:'近端肌', tagCls:'',   axial:false, pos:'侧卧位伸直膝关节外展抬高下肢，抗大腿外侧下压阻力', spots:[{x:79,y:123,lbl:'臀中',side:'R'},{x:125,y:123,lbl:'臀中',side:'L'}]},
+    {k:'quad',    n:'7. 股四头肌',   en:'Quadriceps femoris', cat:'近端肌', tagCls:'',   axial:false, pos:'坐位伸直膝关节维持水平，抗小腿远端屈膝方向压力', spots:[{x:81,y:165,lbl:'股四',side:'R'},{x:123,y:165,lbl:'股四',side:'L'}]},
+    {k:'ankle',   n:'8. 踝背屈肌',   en:'Ankle dorsiflexors', cat:'远端肌', tagCls:'ds', axial:false, pos:'坐位足跟悬空向上勾脚背（胫骨前肌），抗足背下压阻力', spots:[{x:80,y:208,lbl:'踝背',side:'R'},{x:124,y:208,lbl:'踝背',side:'L'}]}
+  ];
+
+  var KENDALL = [
+    {g:0,  mrc:'0',  lv:'重度无力', c:'#dc2626', d:'未触及肌肉收缩，无可见关节运动'},
+    {g:1,  mrc:'1/2-',lv:'重度无力',c:'#dc2626', d:'去重力水平面仅能完成部分活动范围（或仅微弱肌腱收缩）'},
+    {g:2,  mrc:'2',  lv:'重度无力', c:'#dc2626', d:'去重力水平面能完成全范围关节活动'},
+    {g:3,  mrc:'2+', lv:'重度无力', c:'#dc2626', d:'抗重力位仅能完成部分活动范围'},
+    {g:4,  mrc:'3-', lv:'中度无力', c:'#ea580c', d:'抗重力位达测试姿势后缓慢下落，无法维持'},
+    {g:5,  mrc:'3',  lv:'中度无力', c:'#ea580c', d:'抗重力位能维持测试姿势，但不能抵抗外加阻力'},
+    {g:6,  mrc:'3+', lv:'中度无力', c:'#ea580c', d:'抗重力位能抵抗轻微外加阻力'},
+    {g:7,  mrc:'4-', lv:'轻度无力', c:'#ca8a04', d:'抗重力位能抵抗轻至中等阻力'},
+    {g:8,  mrc:'4',  lv:'轻度无力', c:'#ca8a04', d:'抗重力位能抵抗中等阻力'},
+    {g:9,  mrc:'4+', lv:'轻度无力', c:'#ca8a04', d:'抗重力位能抵抗中至强阻力'},
+    {g:10, mrc:'5',  lv:'肌力正常', c:'#16a34a', d:'抗重力位能抵抗强阻力，无肌无力表现'}
+  ];
+
+  var MMT_LEVELS = [
+    {name:'肌力基本正常', short:'肌力正常', th:'≥97.5% (≥78/80)', c:'#16a34a', bg:'#e7f7ec', adv:'MMT-8 肌力达正常或临床缓解区间（≥97.5%）。若肌酶正常且皮疹、肺部等肌外表现均无活动，可按达标方案维持随访并循序渐进开展康复训练。'},
+    {name:'轻度肌无力',   short:'轻度无力', th:'85%–<97.5% (68–77/80)', c:'#ca8a04', bg:'#fdf6dc', adv:'存在轻度近端或中轴肌无力。建议结合肌酶、肌外器官活动度及 MRI 水肿情况综合判断系低度炎性活动或慢性恢复期，指导个体化肌力康复。'},
+    {name:'中度肌无力',   short:'中度无力', th:'60%–<85% (48–67/80)', c:'#ea580c', bg:'#fdeee4', adv:'存在明确中度肌无力，日常起身、抬臂或上下楼受限。提示肌肉病变处于活动期或尚未充分控制，需积极评估糖皮质激素及免疫抑制剂治疗方案，注意防跌倒。'},
+    {name:'重度肌无力',   short:'重度无力', th:'<60% (<48/80)', c:'#dc2626', bg:'#fde8e8', adv:'存在重度肌无力！需高度警惕咽喉吞咽肌（呛咳/误吸性肺炎）及呼吸肌受累风险，建议密切监测肺功能、血气及吞咽安全，必要时考虑丙种球蛋白（IVIG）或强化免疫治疗。'}
+  ];
+
+  var ACT_LEVELS = [
+    {name:'临床非活动/缓解', short:'非活动', c:'#16a34a', bg:'#e7f7ec'},
+    {name:'轻度疾病活动',   short:'轻度活动', c:'#ca8a04', bg:'#fdf6dc'},
+    {name:'中度疾病活动',   short:'中度活动', c:'#ea580c', bg:'#fdeee4'},
+    {name:'高度疾病活动',   short:'高度活动', c:'#dc2626', bg:'#fde8e8'}
+  ];
+
+  var TIS_LEVELS = [
+    {name:'无明显临床改善', short:'无改善',   c:'#6d5a62', bg:'#f3ecef'},
+    {name:'轻度临床改善 (Minimal)',  short:'轻度改善', c:'#ca8a04', bg:'#fdf6dc'},
+    {name:'中度临床改善 (Moderate)', short:'中度改善', c:'#0284c7', bg:'#e0f2fe'},
+    {name:'显著临床改善 (Major)',    short:'显著改善', c:'#16a34a', bg:'#e7f7ec'}
+  ];
+
+  var MYO_DOMAINS = [
+    {k:'const', n:'🌡 全身/体质', sub:'发热、乏力、非刻意体重减轻'},
+    {k:'cutan', n:'🦋 皮肤黏膜', sub:'向阳疹、Gottron征/丘疹、V字/披肩征、技工手、甲周红斑、溃疡'},
+    {k:'skel',  n:'🦴 骨骼关节', sub:'关节痛、对称性非侵蚀性多关节炎'},
+    {k:'pulm',  n:'🫁 肺部/呼吸', sub:'间质性肺病（ILD / RP-ILD）、活动后气促、干咳、发声困难'},
+    {k:'card',  n:'❤️ 心血管',   sub:'心肌炎、心律失常、传导阻滞、心包炎、雷诺现象'},
+    {k:'gi',    n:'🍽 消化道/吞咽', sub:'吞咽困难、饮水呛咳、鼻反流、腹痛/消化道血管炎'}
+  ];
+
+  var HAQ_DOMAINS = [
+    {k:'h1', n:'1. 穿衣与梳洗（系鞋带、扣扣子、洗头）'},
+    {k:'h2', n:'2. 起身站立（从无扶手直背椅或床起身）'},
+    {k:'h3', n:'3. 进食饮水（端满杯水、切肉或夹菜）'},
+    {k:'h4', n:'4. 行走与爬楼（平地行走、迈上 5 级台阶）'},
+    {k:'h5', n:'5. 个人卫生（洗澡擦身、坐起马桶/蹲起）'},
+    {k:'h6', n:'6. 伸手取物（取头顶上方重物、弯腰捡衣）'},
+    {k:'h7', n:'7. 抓握与开启（拧开瓶盖、水龙头、车门）'},
+    {k:'h8', n:'8. 日常活动（外出购物、上下车、做家务）'}
+  ];
+
+  var ENZYMES = [
+    {k:'CK',  n:'CK 肌酸激酶',     mult:15, defUln:200},
+    {k:'LDH', n:'LDH 乳酸脱氢酶',  mult:3,  defUln:250},
+    {k:'AST', n:'AST 谷草转氨酶',  mult:3,  defUln:40},
+    {k:'ALT', n:'ALT 谷丙转氨酶',  mult:3,  defUln:40},
+    {k:'ALD', n:'Aldolase 醛缩酶', mult:6,  defUln:7.6}
+  ];
+
+  var K_HIST='myositis_history', K_DRAFT='myositis_draft';
+  var $=function(id){return document.getElementById(id)};
+  var mem={};
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}},
+    set:function(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0'+m:m)+'-'+(day<10?'0'+day:day)}
+  function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+  function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+  function numVal(id){var s=String($(id).value||'').trim();if(s==='')return null;var n=parseFloat(s);return isNaN(n)?null:n}
+
+  /* ================= 状态管理 ================= */
+  var secMode='full'; // 'full' | 'mmt' | 'tis'
+  var bilateral=false;
+  var isJdm=false;
+  var enzType='CK';
+  var mmtR={}, mmtL={};
+  var myo={}, haqItems={};
+  MUSCLES.forEach(function(m){mmtR[m.k]=null;mmtL[m.k]=null});
+  MYO_DOMAINS.forEach(function(d){myo[d.k]=null});
+  HAQ_DOMAINS.forEach(function(d){haqItems[d.k]=null});
+
+  var PF=['name','id','sex','age','sub','ab','date','stage','doc'];
+
+  /* ================= 渲染 MMT-8 图示与列表 ================= */
+  function kColor(v){
+    if(v==null)return '#cbd5e1';
+    return KENDALL[v]?KENDALL[v].c:'#16a34a';
+  }
+  function vColor(v){
+    if(v<=0.5)return '#16a34a';
+    if(v<=3)return '#ca8a04';
+    if(v<=6)return '#ea580c';
+    return '#dc2626';
+  }
+
+  function renderSvg(){
+    $('svgLeftLbl').textContent=bilateral?'左侧(测)':'左侧';
+    $('svgBackLeftLbl').textContent=bilateral?'左(测)':'左';
+    var h='';
+    MUSCLES.forEach(function(m){
+      m.spots.forEach(function(sp){
+        var isL=(sp.side==='L');
+        var activeSide=(!isL||bilateral);
+        var val=isL?mmtL[m.k]:mmtR[m.k];
+        var fill=activeSide?(val!=null?kColor(val):'#fff'):'#f1eaed';
+        var stroke=activeSide?(val!=null?kColor(val):'#be123c'):'#d5c7cd';
+        var txtFill=activeSide?(val!=null?'#fff':'#be123c'):'#b5a3ab';
+        var op=activeSide?'1':'.55';
+        var disp=activeSide?(val!=null?String(val):sp.lbl):sp.lbl;
+        h+='<g class="mp" data-m="'+m.k+'" opacity="'+op+'">'+
+           '<circle cx="'+sp.x+'" cy="'+sp.y+'" r="17" fill="transparent"/>'+
+           '<rect x="'+(sp.x-15)+'" y="'+(sp.y-10)+'" width="30" height="20" rx="10" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>'+
+           '<text x="'+sp.x+'" y="'+(sp.y+3.8)+'" text-anchor="middle" font-size="'+(val!=null&&activeSide?'11':'9.2')+'" font-weight="700" fill="'+txtFill+'">'+disp+'</text>'+
+           '</g>';
+      });
+    });
+    $('svgHotspots').innerHTML=h;
+  }
+
+  $('muscleSvg').addEventListener('click',function(e){
+    var g=e.target.closest('[data-m]');if(!g)return;
+    var k=g.getAttribute('data-m'), m=MUSCLES.filter(function(x){return x.k===k})[0];
+    var row=$('mrow_'+k);
+    if(row){
+      row.scrollIntoView({behavior:'smooth',block:'center'});
+      row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');
+    }
+    if(m){
+      var rv=mmtR[k], lv=mmtL[k];
+      var st=bilateral&&!m.axial?('右 '+(rv!=null?rv:'未填')+' / 左 '+(lv!=null?lv:'未填')):(rv!=null?rv+' / 10 分':'未评分');
+      $('tapNote').innerHTML='已定位 <b>'+m.n.replace(/^\d+\.\s*/,'')+'</b>（'+st+'）· '+m.pos;
+    }
+  });
+
+  function buildNrsRow(mKey,side,val){
+    var btns='';
+    for(var i=0;i<=10;i++){
+      var on=(val===i);
+      var st=on?(' style="background:'+kColor(i)+'"'):'';
+      btns+='<button type="button" data-mk="'+mKey+'" data-sd="'+side+'" data-v="'+i+'" class="'+(on?'on':'')+'"'+st+'>'+i+'</button>';
+    }
+    var kd=val!=null?('<b>'+val+'分 (MRC '+KENDALL[val].mrc+' · '+KENDALL[val].lv+')</b><span>'+KENDALL[val].d+'</span>'):'<span>0=无收缩 · 5=抗重力不抗阻 · 10=抗强阻正常</span>';
+    return '<div class="nrs">'+btns+'</div><div class="kdesc">'+kd+'</div>';
+  }
+
+  function renderMmtList(){
+    $('mmtSyncLR').hidden=!bilateral;
+    $('u_mmt_max').textContent='/ '+(bilateral?150:80);
+    $('v_mmt_manual').max=bilateral?150:80;
+    $('v_mmt_manual').placeholder='0–'+(bilateral?150:80);
+    $('b_mmt').max=bilateral?150:80;
+    $('b_mmt').placeholder='0–'+(bilateral?150:80);
+
+    var h='';
+    MUSCLES.forEach(function(m){
+      var rv=mmtR[m.k], lv=mmtL[m.k];
+      var pillTxt, isSet;
+      if(!bilateral||m.axial){
+        isSet=(rv!=null);
+        pillTxt=isSet?(rv+' / 10'):'未选';
+      }else{
+        isSet=(rv!=null&&lv!=null);
+        pillTxt='右'+(rv!=null?rv:'-')+' · 左'+(lv!=null?lv:'-')+' / 20';
+      }
+      h+='<div class="mrow" id="mrow_'+m.k+'">'+
+         '<div class="mtop"><div class="mnm"><span>'+m.n+'</span><span class="mtag '+m.tagCls+'">'+m.cat+(m.axial?' · 单计':'')+'</span></div>'+
+         '<span class="mval'+(isSet?' set':'')+'">'+pillTxt+'</span></div>'+
+         '<div class="mpos">'+m.pos+'</div>';
+      if(!bilateral||m.axial){
+        h+=buildNrsRow(m.k,'R',rv);
+      }else{
+        h+='<div class="siderow"><div class="sidelbl"><span>右侧肌力 (0–10)</span>'+(rv!=null?'<button type="button" class="chip" style="padding:1px 7px;font-size:11px" data-cp="'+m.k+'">同分赋给左侧 →</button>':'')+'</div>'+buildNrsRow(m.k,'R',rv)+'</div>'+
+           '<div class="siderow"><div class="sidelbl"><span>左侧肌力 (0–10)</span></div>'+buildNrsRow(m.k,'L',lv)+'</div>';
+      }
+      h+='</div>';
+    });
+    $('mmtList').innerHTML=h;
+    renderSvg();
+  }
+
+  $('mmtList').addEventListener('click',function(e){
+    var cp=e.target.closest('[data-cp]');
+    if(cp){
+      var k=cp.getAttribute('data-cp');
+      if(mmtR[k]!=null){mmtL[k]=mmtR[k];renderMmtList();update();saveDraft()}
+      return;
+    }
+    var b=e.target.closest('button[data-mk]');if(!b)return;
+    var mk=b.getAttribute('data-mk'), sd=b.getAttribute('data-sd'), v=parseInt(b.getAttribute('data-v'),10);
+    if(sd==='L')mmtL[mk]=(mmtL[mk]===v?null:v);
+    else mmtR[mk]=(mmtR[mk]===v?null:v);
+    renderMmtList();update();saveDraft();
+  });
+
+  $('biSwitch').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-bi]');if(!b)return;
+    bilateral=(b.getAttribute('data-bi')==='1');
+    document.querySelectorAll('#biSwitch button').forEach(function(x){x.classList.toggle('on',x===b)});
+    renderMmtList();update();saveDraft();
+  });
+
+  $('mmtFill10').onclick=function(){
+    var chg=0;
+    MUSCLES.forEach(function(m){
+      if(mmtR[m.k]==null){mmtR[m.k]=10;chg++}
+      if(bilateral&&!m.axial&&mmtL[m.k]==null){mmtL[m.k]=10;chg++}
+    });
+    renderMmtList();update();saveDraft();
+    toast(chg?('已将 '+chg+' 项未评肌群补为正常 (10分)'):'所有肌群均已评分');
+  };
+  $('mmtAll10').onclick=function(){
+    MUSCLES.forEach(function(m){mmtR[m.k]=10;if(!m.axial)mmtL[m.k]=10});
+    renderMmtList();update();saveDraft();toast('已全部设为正常肌力 (10分)，请点选下调受累肌群');
+  };
+  $('mmtSyncLR').onclick=function(){
+    MUSCLES.forEach(function(m){if(!m.axial&&mmtR[m.k]!=null)mmtL[m.k]=mmtR[m.k]});
+    renderMmtList();update();saveDraft();toast('已将右侧肌力同步至左侧');
+  };
+  $('mmtClear').onclick=function(){
+    MUSCLES.forEach(function(m){mmtR[m.k]=null;mmtL[m.k]=null});
+    $('v_mmt_manual').value='';
+    renderMmtList();update();saveDraft();
+  };
+
+  /* ================= MYOACT 6 肌外器官系统 & HAQ 8 项 ================= */
+  function renderMyo(){
+    var h='';
+    MYO_DOMAINS.forEach(function(d){
+      var v=myo[d.k];
+      h+='<div class="orgrow"><div class="orgtop"><span>'+d.n+'</span><span style="color:'+(v!=null?vColor(v):'var(--faint)')+'">'+(v!=null?v+' / 10':'0 / 10')+'</span></div>'+
+         '<div class="orgsub">'+d.sub+'</div>'+
+         '<input type="range" min="0" max="10" step="0.5" value="'+(v!=null?v:0)+'" data-myo="'+d.k+'" style="margin:3px 0 0;height:22px"></div>';
+    });
+    $('myoList').innerHTML=h;
+    updateMyoSummary();
+  }
+  function updateMyoSummary(){
+    var mx=0, act=[];
+    MYO_DOMAINS.forEach(function(d){
+      var v=myo[d.k];
+      if(v!=null&&v>0){if(v>mx)mx=v;act.push(d.n.slice(2).trim()+' '+v)}
+    });
+    $('myoSummary').textContent=act.length?('受累 '+act.length+' 系统 · 最高 '+mx+'/10'):'当前各肌外系统均为 0 / 10';
+    $('myoBtnTxt').textContent='📋 MYOACT 6 大肌外系统明细'+(act.length?'（已记 '+act.length+' 项受累）':'（皮疹 / 肺 ILD / 吞咽 / 心脏）');
+  }
+  $('myoList').addEventListener('input',function(e){
+    var r=e.target.closest('input[data-myo]');if(!r)return;
+    var k=r.getAttribute('data-myo'), v=parseFloat(r.value);
+    myo[k]=v;
+    renderMyo();update();saveDraft();
+  });
+  $('myoToggle').onclick=function(){
+    var open=$('myoBody').hidden;
+    $('myoBody').hidden=!open;
+    $('myoCaret').textContent=open?'▲':'▼';
+  };
+  $('syncExtFromMyo').onclick=function(){
+    var mx=0;MYO_DOMAINS.forEach(function(d){if(myo[d.k]!=null&&myo[d.k]>mx)mx=myo[d.k]});
+    $('v_ext').value=mx;$('r_ext').value=mx;
+    update();saveDraft();toast('已按最高受累系统填入肌外总体 VAS：'+mx);
+  };
+
+  function renderHaq(){
+    var h='';
+    HAQ_DOMAINS.forEach(function(d){
+      var v=haqItems[d.k];
+      h+='<div class="haqrow"><span>'+d.n+'</span><div class="haqbtns">'+
+         [0,1,2,3].map(function(n){return '<button type="button" data-hk="'+d.k+'" data-hv="'+n+'" class="'+(v===n?'on':'')+'">'+n+'</button>'}).join('')+
+         '</div></div>';
+    });
+    $('haqList').innerHTML=h;
+  }
+  $('haqList').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-hk]');if(!b)return;
+    var k=b.getAttribute('data-hk'), v=parseInt(b.getAttribute('data-hv'),10);
+    haqItems[k]=(haqItems[k]===v?null:v);
+    renderHaq();
+    var vals=[];HAQ_DOMAINS.forEach(function(d){if(haqItems[d.k]!=null)vals.push(haqItems[d.k])});
+    if(vals.length){
+      var mean=vals.reduce(function(a,c){return a+c},0)/vals.length;
+      $('v_haq').value=f2(mean);$('r_haq').value=mean;
+    }
+    update();saveDraft();
+  });
+  $('haqToggle').onclick=function(){
+    var open=$('haqBody').hidden;
+    $('haqBody').hidden=!open;
+    $('haqCaret').textContent=open?'▲':'▼';
+  };
+
+  /* ================= 肌酶选择与 VAS 联动 ================= */
+  function curEnzDef(){return ENZYMES.filter(function(e){return e.k===enzType})[0]||ENZYMES[0]}
+  function renderEnzPills(){
+    $('enzPills').innerHTML=ENZYMES.map(function(e){
+      return '<button type="button" data-ez="'+e.k+'" class="'+(e.k===enzType?'on':'')+'">'+e.n+' ('+e.mult+'×)</button>';
+    }).join('');
+    $('bEnzLbl').textContent='基线 '+enzType;
+  }
+  $('enzPills').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-ez]');if(!b)return;
+    var prevDef=curEnzDef();
+    var curUln=numVal('v_uln');
+    enzType=b.getAttribute('data-ez');
+    var nextDef=curEnzDef();
+    if(curUln==null||curUln===prevDef.defUln)$('v_uln').value=nextDef.defUln;
+    renderEnzPills();update();saveDraft();
+  });
+
+  function bindVas(key,max){
+    var vi=$('v_'+key), ri=$('r_'+key);
+    vi.addEventListener('input',function(){
+      var n=numVal('v_'+key);
+      if(n!=null){if(n<0){n=0;vi.value=0}if(n>max){n=max;vi.value=max}ri.value=n}
+      update();saveDraft();
+    });
+    ri.addEventListener('input',function(){
+      vi.value=ri.value;update();saveDraft();
+    });
+  }
+  bindVas('phga',10);bindVas('ptga',10);bindVas('ext',10);bindVas('haq',3);
+
+  document.querySelectorAll('[data-clr]').forEach(function(b){
+    b.onclick=function(){
+      var k=b.getAttribute('data-clr');
+      $('v_'+k).value='';$('r_'+k).value=0;
+      if(k==='haq'){HAQ_DOMAINS.forEach(function(d){haqItems[d.k]=null});renderHaq()}
+      update();saveDraft();
+    };
+  });
+
+  ['v_mmt_manual','v_enz','v_uln','b_phga','b_ptga','b_mmt','b_ext','b_haq','b_enz'].forEach(function(id){
+    $(id).addEventListener('input',function(){update();saveDraft()});
+  });
+
+  /* ================= 模式切换与折叠卡片 ================= */
+  function applySecMode(){
+    document.querySelectorAll('#secSwitch button').forEach(function(b){b.classList.toggle('on',b.dataset.sec===secMode)});
+    $('mmtCard').hidden=(secMode==='tis');
+    $('imacsCard').hidden=(secMode==='mmt');
+    $('tisCard').hidden=(secMode==='mmt');
+    update();
+  }
+  $('secSwitch').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-sec]');if(!b)return;
+    secMode=b.dataset.sec;applySecMode();saveDraft();
+  });
+
+  $('patientToggle').onclick=function(){
+    var c=$('patientCard').classList.toggle('collapsed');
+    $('patientForm').hidden=c;
+  };
+  $('tisToggle').onclick=function(){
+    var c=$('tisCard').classList.toggle('collapsed');
+    $('tisBody').hidden=c;
+  };
+  $('tisAgeSwitch').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-jdm]');if(!b)return;
+    isJdm=(b.getAttribute('data-jdm')==='1');
+    document.querySelectorAll('#tisAgeSwitch button').forEach(function(x){x.classList.toggle('on',x===b)});
+    update();saveDraft();
+  });
+  $('f_sub').addEventListener('change',function(){
+    if($('f_sub').value.indexOf('JDM')>=0&&!isJdm){
+      isJdm=true;
+      document.querySelectorAll('#tisAgeSwitch button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-jdm')==='1')});
+      update();
+    }
+    saveDraft();
+  });
+  PF.forEach(function(f){$('f_'+f).addEventListener('input',saveDraft);$('f_'+f).addEventListener('change',saveDraft)});
+
+  /* ================= 核心算法：MMT-8 + IMACS + 2016 ACR/EULAR TIS ================= */
+  function scoreBracket(pct,table){
+    // table: [[minExclusive, pts], ...] sorted descending
+    for(var i=0;i<table.length;i++){
+      if(pct>table[i][0])return table[i][1];
+    }
+    return 0;
+  }
+  var T_PHGA=[[40,20],[25,17.5],[15,15],[5,7.5]];
+  var T_PTGA=[[40,10],[25,7.5],[15,5],[5,2.5]];
+  var T_MMT =[[30,32.5],[20,27.5],[10,20],[2,10]];
+  var T_HAQ =[[40,10],[25,7.5],[15,7.5],[5,5]];
+  var T_ENZ =[[25,7.5],[15,5],[5,2.5]];
+  var T_EXT =[[40,20],[25,15],[15,12.5],[5,7.5]];
+
+  function gradeMmt(pct){
+    if(pct>=97.5)return 0;
+    if(pct>=85)return 1;
+    if(pct>=60)return 2;
+    return 3;
+  }
+  function gradeAct(phga,ext,mmtPct,enzMult){
+    var v=phga!=null?phga:ext;
+    if(v==null)return null;
+    var mx=Math.max(phga||0,ext||0);
+    if(mx<=0.5&&(mmtPct==null||mmtPct>=97.5)&&(enzMult==null||enzMult<=1.05))return 0;
+    if(mx<=3.0)return 1;
+    if(mx<=6.0)return 2;
+    return 3;
+  }
+  function gradeTis(tis,jdm){
+    if(tis==null)return null;
+    if(jdm)return tis>=70?3:tis>=45?2:tis>=30?1:0;
+    return tis>=60?3:tis>=40?2:tis>=20?1:0;
+  }
+
+  function calc(){
+    var mMax=bilateral?150:80;
+    var mTotal=bilateral?15:8, mFilled=0, mSum=0, proxSum=0, proxMax=bilateral?100:50, proxFilled=0;
+    var weakList=[];
+    MUSCLES.forEach(function(m){
+      if(mmtR[m.k]!=null){
+        mFilled++;mSum+=mmtR[m.k];
+        if(m.cat==='近端肌'){proxSum+=mmtR[m.k];proxFilled++}
+        if(mmtR[m.k]<10)weakList.push({n:m.n.replace(/^\d+\.\s*/,'')+(bilateral&&!m.axial?'(右)':''),v:mmtR[m.k]});
+      }
+      if(bilateral&&!m.axial&&mmtL[m.k]!=null){
+        mFilled++;mSum+=mmtL[m.k];
+        if(m.cat==='近端肌'){proxSum+=mmtL[m.k];proxFilled++}
+        if(mmtL[m.k]<10)weakList.push({n:m.n.replace(/^\d+\.\s*/,'')+'(左)',v:mmtL[m.k]});
+      }
+    });
+    weakList.sort(function(a,b){return a.v-b.v});
+
+    var mmtFromList=(mFilled===mTotal)?mSum:null;
+    var manualMmt=numVal('v_mmt_manual');
+    var mmtScore=null;
+    if(secMode!=='tis'&&mmtFromList!=null){
+      mmtScore=mmtFromList;
+    }else if(manualMmt!=null){
+      mmtScore=Math.max(0,Math.min(mMax,manualMmt));
+    }
+    var mmtPct=mmtScore!=null?(mmtScore/mMax*100):null;
+    var mg=mmtPct!=null?gradeMmt(mmtPct):null;
+
+    var phga=numVal('v_phga'), ptga=numVal('v_ptga'), ext=numVal('v_ext'), haq=numVal('v_haq');
+    var enzVal=numVal('v_enz'), enzUln=numVal('v_uln');
+    var ezDef=curEnzDef();
+    if(enzUln==null||enzUln<=0)enzUln=ezDef.defUln;
+    var enzMult=(enzVal!=null&&enzUln>0)?(enzVal/enzUln):null;
+
+    var ag=gradeAct(phga,ext,mmtPct,enzMult);
+
+    // Clinically inactive check (PRINTO/IMACS reference)
+    var cidChecks=0, cidMet=0;
+    if(mmtPct!=null){cidChecks++;if(mmtPct>=97.5)cidMet++}
+    if(phga!=null){cidChecks++;if(phga<=0.5)cidMet++}
+    if(ext!=null){cidChecks++;if(ext<=0.5)cidMet++}
+    if(enzMult!=null){cidChecks++;if(enzMult<=1.0)cidMet++}
+    var isInactive=(cidChecks>=3&&cidMet===cidChecks);
+
+    // 2016 ACR/EULAR TIS calculation
+    var bPhga=numVal('b_phga'), bPtga=numVal('b_ptga'), bMmt=numVal('b_mmt'), bExt=numVal('b_ext'), bHaq=numVal('b_haq'), bEnz=numVal('b_enz');
+    var csm=[
+      {k:'phga', n:'医师总体 PhGA', maxPt:20,   cur:phga,     base:bPhga, rng:10,   hiBetter:false, tbl:T_PHGA},
+      {k:'ptga', n:'患者总体 PtGA', maxPt:10,   cur:ptga,     base:bPtga, rng:10,   hiBetter:false, tbl:T_PTGA},
+      {k:'mmt',  n:'徒手肌力 MMT-8',maxPt:32.5, cur:mmtScore, base:bMmt,  rng:mMax, hiBetter:true,  tbl:T_MMT},
+      {k:'ext',  n:'肌外总体 VAS',  maxPt:20,   cur:ext,      base:bExt,  rng:10,   hiBetter:false, tbl:T_EXT},
+      {k:'haq',  n:'日常功能 HAQ-DI',maxPt:10,  cur:haq,      base:bHaq,  rng:3,    hiBetter:false, tbl:T_HAQ},
+      {k:'enz',  n:ezDef.n,         maxPt:7.5,  cur:enzVal,   base:bEnz,  rng:ezDef.mult*enzUln, hiBetter:false, tbl:T_ENZ}
+    ];
+    var tisSum=0, tisPairs=0;
+    csm.forEach(function(it){
+      if(it.cur!=null&&it.base!=null&&it.rng>0){
+        var pct=(it.hiBetter?(it.cur-it.base):(it.base-it.cur))/it.rng*100;
+        var pt=scoreBracket(pct,it.tbl);
+        it.pct=pct;it.pt=pt;it.ok=true;
+        tisSum+=pt;tisPairs++;
+      }else{
+        it.pct=null;it.pt=null;it.ok=false;
+      }
+    });
+    var tisComplete=(tisPairs===6);
+    var tisVal=tisPairs>0?tisSum:null;
+    var tg=(tisPairs>=1)?gradeTis(tisSum,isJdm):null;
+
+    // Organ / Red-flag alerts
+    var alerts=[];
+    var p=patient();
+    if((myo.pulm!=null&&myo.pulm>=3)||(p.ab&&p.ab.indexOf('MDA5')>=0)){
+      alerts.push('🫁 <b>肺间质病变（ILD）重点监测：</b>'+(p.ab.indexOf('MDA5')>=0?'患者为抗 MDA5 抗体阳性，需高度警惕快速进展型肺间质病变（RP-ILD）；':'当前肺部活动度评分升高；')+'建议密切监测指脉氧、胸部 HRCT、肺弥散功能（DLCO）及铁蛋白水平。');
+    }
+    if((myo.gi!=null&&myo.gi>=2)||(mmtR.neck!=null&&mmtR.neck<=5)||(mg===3)){
+      alerts.push('🍽 <b>吞咽与呼吸肌安全预警：</b>存在咽喉吞咽受累、颈屈肌显著无力（≤5分）或重度全身肌无力，需评估饮水呛咳与误吸风险，必要时行吞咽功能评估与床旁肺活量监测。');
+    }
+    if(myo.card!=null&&myo.card>=2){
+      alerts.push('❤️ <b>心肌受累警示：</b>心血管系统活动度升高，建议完善心肌肌钙蛋白 I/T（优选 cTnI）、NT-proBNP、心电图及超声心动图/心脏 MRI 排查炎性心肌炎。');
+    }
+    if(p.ab&&(p.ab.indexOf('TIF1')>=0||p.ab.indexOf('NXP2')>=0)){
+      alerts.push('🔎 <b>肿瘤相关性肌炎筛查提示：</b>'+p.ab+'与成人皮肌炎伴发恶性肿瘤风险升高相关，建议按指南定期完善年龄与性别相应的肿瘤筛查。');
+    }
+
+    return {
+      mMax:mMax, mTotal:mTotal, mFilled:mFilled, mmtFromList:mmtFromList, mmtScore:mmtScore, mmtPct:mmtPct, mg:mg,
+      proxSum:proxSum, proxMax:proxMax, proxFilled:proxFilled, weakList:weakList,
+      phga:phga, ptga:ptga, ext:ext, haq:haq,
+      enzType:enzType, enzName:ezDef.n, enzVal:enzVal, enzUln:enzUln, enzMult:enzMult,
+      ag:ag, isInactive:isInactive,
+      csm:csm, tisPairs:tisPairs, tisComplete:tisComplete, tis:tisVal, tg:tg,
+      alerts:alerts
+    };
+  }
+
+  function patient(){var o={};PF.forEach(function(f){o[f]=($('f_'+f).value||'').trim()});return o}
+
+  /* ================= 实时刷新 UI ================= */
+  function update(){
+    var r=calc();
+    $('mmtChip').textContent='已评 '+r.mFilled+'/'+r.mTotal+' 项';
+    $('mmtChip').className='chip'+(r.mFilled===r.mTotal?'':' zero');
+
+    // Sync MMT-8 into CSM row
+    if(secMode!=='tis'&&r.mmtFromList!=null){
+      $('v_mmt_manual').value=r.mmtFromList;
+      $('v_mmt_manual').readOnly=true;
+      $('csmMmtTag').textContent='已同步 MMT-8';
+      $('csmMmtHint').textContent='已由上方 '+r.mTotal+' 项肌群自动汇总（折算 '+Math.round(r.mmtPct)+'%）';
+    }else{
+      $('v_mmt_manual').readOnly=false;
+      $('csmMmtTag').textContent=secMode==='tis'?'直接录入':'可手动填入';
+      $('csmMmtHint').textContent='上方未评满 '+r.mTotal+' 项时，可直接输入已知 MMT-8 总分';
+    }
+
+    // Enzyme badge
+    if(r.enzMult!=null){
+      var hi=r.enzMult>1;
+      $('enzMultBadge').textContent=f2(r.enzMult)+' × ULN'+(hi?' ↑':' 正常');
+      $('enzMultBadge').style.background=hi?'#fdeee4':'#e7f7ec';
+      $('enzMultBadge').style.color=hi?'#ea580c':'#16a34a';
+    }else{
+      $('enzMultBadge').textContent='未填';
+      $('enzMultBadge').style.background='#f1f5f9';
+      $('enzMultBadge').style.color='#475569';
+    }
+
+    // TIS per-item breakdown
+    r.csm.forEach(function(it){
+      var dEl=$('d_'+it.k), pEl=$('p_'+it.k);
+      if(!dEl||!pEl)return;
+      if(it.ok){
+        var sign=it.pct>=0?'改善 ':'恶化 ';
+        dEl.textContent=sign+f1(Math.abs(it.pct))+'%';
+        dEl.style.color=it.pct>0?'#16a34a':(it.pct<0?'#dc2626':'var(--mute)');
+        pEl.textContent='+'+it.pt+'分';
+        pEl.style.color=it.pt>0?'var(--p)':'var(--mute)';
+      }else{
+        dEl.textContent=it.base!=null?'待填当前':'待填基线';
+        dEl.style.color='var(--faint)';
+        pEl.textContent='—';pEl.style.color='var(--faint)';
+      }
+    });
+
+    if(r.tisPairs>0){
+      var TL=TIS_LEVELS[r.tg];
+      $('tisTotalVal').textContent=r.tis;
+      $('tisTotalVal').style.color=TL.c;
+      $('tisSubTxt').textContent=r.tisComplete?('已完整计算 6/6 项核心指标（'+(isJdm?'JDM':'成人')+'标准）'):('已计算 '+r.tisPairs+'/6 项指标（补齐 6 项得完整 TIS）');
+      $('tisGradeTxt').textContent=TL.name+(r.tisComplete?'':'（当前累计）');
+      $('tisGradeTxt').style.color=TL.c;
+    }else{
+      $('tisTotalVal').textContent='—';
+      $('tisTotalVal').style.color='var(--p)';
+      $('tisSubTxt').textContent='输入基线与当前值自动计算 TIS';
+      $('tisGradeTxt').textContent='尚未填写基线对比数据';
+      $('tisGradeTxt').style.color='var(--mute)';
+    }
+
+    // Bottom scorebar
+    if(r.mmtScore!=null){
+      var ML=MMT_LEVELS[r.mg];
+      $('sbMmtLbl').textContent='MMT-8';
+      $('sbMmtVal').textContent=r.mmtScore+'/'+r.mMax;
+      $('sbMmt').style.background=ML.c;
+    }else{
+      $('sbMmtLbl').textContent='MMT-8';
+      $('sbMmtVal').textContent=r.mFilled?('评'+r.mFilled+'/'+r.mTotal):'—';
+      $('sbMmt').style.background='#a39199';
+    }
+
+    if(secMode==='tis'||r.tisPairs>=3){
+      if(r.tisPairs>0){
+        var TL2=TIS_LEVELS[r.tg];
+        $('sbRightLbl').textContent=r.tisComplete?'TIS总分':'TIS('+r.tisPairs+'/6)';
+        $('sbRightVal').textContent=String(r.tis);
+        $('sbRight').style.background=TL2.c;
+      }else{
+        $('sbRightLbl').textContent='TIS总分';
+        $('sbRightVal').textContent='—';
+        $('sbRight').style.background='#a39199';
+      }
+    }else if(r.ag!=null){
+      var AL=ACT_LEVELS[r.ag];
+      $('sbRightLbl').textContent=r.phga!=null?'PhGA':'肌外VAS';
+      $('sbRightVal').textContent=f1(r.phga!=null?r.phga:r.ext);
+      $('sbRight').style.background=AL.c;
+    }else if(r.enzMult!=null){
+      $('sbRightLbl').textContent=r.enzType;
+      $('sbRightVal').textContent=f1(r.enzMult)+'×';
+      $('sbRight').style.background=r.enzMult>1?'#ea580c':'#16a34a';
+    }else{
+      $('sbRightLbl').textContent='活动/TIS';
+      $('sbRightVal').textContent='—';
+      $('sbRight').style.background='#a39199';
+    }
+
+    if(secMode==='mmt'){
+      if(r.mmtScore!=null){
+        var ML2=MMT_LEVELS[r.mg];
+        $('sbLine1').textContent=ML2.name+'（'+Math.round(r.mmtPct)+'%）';
+        $('sbLine1').style.color=ML2.c;
+        $('sbLine2').textContent=r.weakList.length?('受累 '+r.weakList.length+' 项 · 最低 '+r.weakList[0].n+r.weakList[0].v+'分'):'8 组测试肌群均达满分 10 分';
+      }else{
+        $('sbLine1').textContent='请点选 8 组肌群肌力（0–10）';
+        $('sbLine1').style.color='var(--tx)';
+        $('sbLine2').textContent='已评 '+r.mFilled+'/'+r.mTotal+' 项 · 可点「未填项补10分」';
+      }
+    }else if(secMode==='tis'){
+      if(r.tisPairs>0){
+        var TL3=TIS_LEVELS[r.tg];
+        $('sbLine1').textContent=TL3.name;
+        $('sbLine1').style.color=TL3.c;
+        $('sbLine2').textContent='已算 '+r.tisPairs+'/6 项 · '+(isJdm?'JDM':'成人')+' ACR/EULAR 标准';
+      }else{
+        $('sbLine1').textContent='请填入当前与基线 6 项核心指标';
+        $('sbLine1').style.color='var(--tx)';
+        $('sbLine2').textContent='支持一键调取本机上次保存记录作基线';
+      }
+    }else{
+      if(r.tisComplete){
+        var TL4=TIS_LEVELS[r.tg];
+        $('sbLine1').textContent='TIS '+r.tis+'分 · '+TL4.short;
+        $('sbLine1').style.color=TL4.c;
+        $('sbLine2').textContent=(r.mmtScore!=null?MMT_LEVELS[r.mg].short:'MMT待完善')+(r.ag!=null?' · '+ACT_LEVELS[r.ag].short:'');
+      }else if(r.mmtScore!=null&&r.ag!=null){
+        var ML3=MMT_LEVELS[r.mg], AL3=ACT_LEVELS[r.ag];
+        $('sbLine1').textContent=ML3.short+' · '+AL3.short;
+        $('sbLine1').style.color=r.mg>=r.ag?ML3.c:AL3.c;
+        $('sbLine2').textContent=(r.enzMult!=null?(r.enzType+' '+f1(r.enzMult)+'×ULN · '):'')+(r.tisPairs>0?('TIS已算'+r.tisPairs+'/6项'):'点右侧看报告');
+      }else if(r.mmtScore!=null){
+        var ML4=MMT_LEVELS[r.mg];
+        $('sbLine1').textContent=ML4.name+'（'+r.mmtScore+'/'+r.mMax+'）';
+        $('sbLine1').style.color=ML4.c;
+        $('sbLine2').textContent='可继续补充 PhGA、肌外 VAS 与肌酶';
+      }else if(r.ag!=null){
+        var AL4=ACT_LEVELS[r.ag];
+        $('sbLine1').textContent=AL4.name;
+        $('sbLine1').style.color=AL4.c;
+        $('sbLine2').textContent='肌力已评 '+r.mFilled+'/'+r.mTotal+' 项';
+      }else{
+        $('sbLine1').textContent='请点选 MMT-8 肌力与核心指标';
+        $('sbLine1').style.color='var(--tx)';
+        $('sbLine2').textContent='肌力 '+r.mFilled+'/'+r.mTotal+' 项'+(r.enzMult!=null?' · '+r.enzType+' '+f1(r.enzMult)+'×ULN':'');
+      }
+    }
+    return r;
+  }
+
+  /* ================= 草稿自动保存与恢复 ================= */
+  function saveDraft(){
+    store.set(K_DRAFT,{
+      secMode:secMode,bilateral:bilateral,isJdm:isJdm,enzType:enzType,
+      p:patient(),mmtR:mmtR,mmtL:mmtL,myo:myo,haqItems:haqItems,
+      phga:$('v_phga').value,ptga:$('v_ptga').value,mmtMan:$('v_mmt_manual').value,
+      ext:$('v_ext').value,haq:$('v_haq').value,enz:$('v_enz').value,uln:$('v_uln').value,
+      b_phga:$('b_phga').value,b_ptga:$('b_ptga').value,b_mmt:$('b_mmt').value,
+      b_ext:$('b_ext').value,b_haq:$('b_haq').value,b_enz:$('b_enz').value
+    });
+  }
+  (function loadDraft(){
+    $('f_date').value=today();
+    $('v_uln').value=curEnzDef().defUln;
+    var d=store.get(K_DRAFT,null);
+    if(!d)return;
+    if(d.secMode)secMode=d.secMode;
+    if(d.bilateral!=null)bilateral=!!d.bilateral;
+    if(d.isJdm!=null)isJdm=!!d.isJdm;
+    if(d.enzType)enzType=d.enzType;
+    if(d.p)PF.forEach(function(f){if(d.p[f])$('f_'+f).value=d.p[f]});
+    if(d.mmtR)MUSCLES.forEach(function(m){if(d.mmtR[m.k]!==undefined)mmtR[m.k]=d.mmtR[m.k]});
+    if(d.mmtL)MUSCLES.forEach(function(m){if(d.mmtL[m.k]!==undefined)mmtL[m.k]=d.mmtL[m.k]});
+    if(d.myo)MYO_DOMAINS.forEach(function(o){if(d.myo[o.k]!==undefined)myo[o.k]=d.myo[o.k]});
+    if(d.haqItems)HAQ_DOMAINS.forEach(function(o){if(d.haqItems[o.k]!==undefined)haqItems[o.k]=d.haqItems[o.k]});
+    [['phga','v_phga','r_phga'],['ptga','v_ptga','r_ptga'],['ext','v_ext','r_ext'],['haq','v_haq','r_haq']].forEach(function(a){
+      if(d[a[0]]!==undefined&&d[a[0]]!==''){$((a[1])).value=d[a[0]];$((a[2])).value=d[a[0]]}
+    });
+    if(d.mmtMan!==undefined)$('v_mmt_manual').value=d.mmtMan;
+    if(d.enz!==undefined)$('v_enz').value=d.enz;
+    if(d.uln!==undefined&&d.uln!=='')$('v_uln').value=d.uln; else $('v_uln').value=curEnzDef().defUln;
+    ['b_phga','b_ptga','b_mmt','b_ext','b_haq','b_enz'].forEach(function(k){if(d[k]!==undefined)$(k).value=d[k]});
+    document.querySelectorAll('#biSwitch button').forEach(function(x){x.classList.toggle('on',(x.getAttribute('data-bi')==='1')===bilateral)});
+    document.querySelectorAll('#tisAgeSwitch button').forEach(function(x){x.classList.toggle('on',(x.getAttribute('data-jdm')==='1')===isJdm)});
+  })();
+
+  /* ================= 评估结果弹层 ================= */
+  var last=null;
+  function buildResult(){
+    var r=calc(), p=patient();
+    last={r:r,p:p};
+    var showM=(secMode!=='tis'), showI=(secMode!=='mmt'), h='';
+
+    if(p.name||p.id||p.sub||p.ab){
+      h+='<div class="card" style="padding:10px 14px;text-align:center"><span class="sub">'+
+         esc([p.name,p.sex,p.age?p.age+'岁':'',p.sub,p.ab,p.stage,p.id?'ID '+p.id:''].filter(Boolean).join(' · '))+'</span></div>';
+    }
+
+    var cards=[];
+    if(showM||r.mmtScore!=null){
+      if(r.mmtScore!=null){
+        var ML=MMT_LEVELS[r.mg];
+        cards.push('<div class="rcard"><div class="rk">MMT-8 徒手肌力</div>'+
+          '<div class="rv" style="color:'+ML.c+'">'+r.mmtScore+'<span style="font-size:15px;font-weight:600;color:var(--faint)">/'+r.mMax+'</span></div>'+
+          '<div class="rm">占满分 '+f1(r.mmtPct)+'% · '+(bilateral?'双侧15项':'单侧8肌群')+'</div>'+
+          '<div class="rl" style="background:'+ML.bg+';color:'+ML.c+'">'+ML.name+'</div>'+
+          '<div class="mini-g"><div class="bars">'+
+          [3,2,1,0].map(function(idx){return '<div style="background:'+MMT_LEVELS[idx].c+';opacity:'+(idx===r.mg?1:.25)+'"></div>'}).join('')+
+          '</div><div class="lbl"><span>&lt;60%</span><span>60-84%</span><span>85-97%</span><span>≥97.5%</span></div></div></div>');
+      }else{
+        cards.push('<div class="rcard"><div class="rk">MMT-8 徒手肌力</div>'+
+          '<div class="rv" style="color:var(--faint);font-size:24px;padding:7px 0">待完善</div>'+
+          '<div class="rm">已评 '+r.mFilled+'/'+r.mTotal+' 项肌群</div>'+
+          '<div class="rl" style="background:#f3ecef;color:var(--mute)">未完成</div></div>');
+      }
+    }
+
+    if(showI){
+      if(r.tisPairs>0&&(secMode==='tis'||r.tisComplete||r.ag==null)){
+        var TL=TIS_LEVELS[r.tg];
+        cards.push('<div class="rcard"><div class="rk">ACR/EULAR 改善总分</div>'+
+          '<div class="rv" style="color:'+TL.c+'">'+r.tis+'</div>'+
+          '<div class="rm">'+(r.tisComplete?'完整 6/6 项 CSM':('已算 '+r.tisPairs+'/6 项 CSM'))+' · '+(isJdm?'JDM':'成人')+'</div>'+
+          '<div class="rl" style="background:'+TL.bg+';color:'+TL.c+'">'+TL.short+'</div>'+
+          '<div class="mini-g"><div class="bars">'+
+          TIS_LEVELS.map(function(l,i){return '<div style="background:'+l.c+';opacity:'+(i===r.tg?1:.25)+'"></div>'}).join('')+
+          '</div><div class="lbl"><span>'+(isJdm?'&lt;30':'&lt;20')+'</span><span>'+(isJdm?'≥30':'≥20')+'</span><span>'+(isJdm?'≥45':'≥40')+'</span><span>'+(isJdm?'≥70':'≥60')+'</span></div></div></div>');
+      }else if(r.ag!=null){
+        var AL=ACT_LEVELS[r.ag];
+        var mainV=r.phga!=null?('PhGA '+f1(r.phga)):('肌外 '+f1(r.ext));
+        cards.push('<div class="rcard"><div class="rk">当前疾病活动度</div>'+
+          '<div class="rv" style="color:'+AL.c+';font-size:28px">'+mainV+'</div>'+
+          '<div class="rm">'+(r.enzMult!=null?(r.enzType+' '+f2(r.enzMult)+'×ULN'):'IMACS 综合评估')+'</div>'+
+          '<div class="rl" style="background:'+AL.bg+';color:'+AL.c+'">'+AL.name+'</div>'+
+          '<div class="mini-g"><div class="bars">'+
+          ACT_LEVELS.map(function(l,i){return '<div style="background:'+l.c+';opacity:'+(i===r.ag?1:.25)+'"></div>'}).join('')+
+          '</div><div class="lbl"><span>≤0.5</span><span>≤3.0</span><span>≤6.0</span><span>&gt;6.0</span></div></div></div>');
+      }else{
+        cards.push('<div class="rcard"><div class="rk">IMACS / TIS</div>'+
+          '<div class="rv" style="color:var(--faint);font-size:24px;padding:7px 0">待录入</div>'+
+          '<div class="rm">可填 PhGA / 肌外 VAS / 基线对比</div>'+
+          '<div class="rl" style="background:#f3ecef;color:var(--mute)">未完成</div></div>');
+      }
+    }
+    h+='<div class="dual" style="'+(cards.length>1?'':'grid-template-columns:1fr')+'">'+cards.join('')+'</div>';
+
+    // Clinical guidance & Red-flag alerts
+    h+='<div class="card sec"><h3>🩺 临床解读与分层管理建议</h3>';
+    if(r.isInactive){
+      h+='<div class="advice" style="background:#e7f7ec;color:#14532d;margin-bottom:8px"><b>✓ 达到临床非活动期 / 缓解参考目标：</b>当前 MMT-8 ≥ 97.5%、医师与肌外总体活动度 ≤ 0.5 且血清肌酶正常，提示骨骼肌与肌外炎症控制理想，可在严密监测下按指南稳步减停激素并维持康复锻炼。</div>';
+    }
+    if(r.mmtScore!=null){
+      var ML2=MMT_LEVELS[r.mg];
+      h+='<div class="advice" style="background:'+ML2.bg+';color:#381621"><b>MMT-8 肌力解读（'+r.mmtScore+'/'+r.mMax+'，'+ML2.name+'）：</b>'+ML2.adv+'</div>';
+    }else if(r.tisPairs>0){
+      var TL2=TIS_LEVELS[r.tg];
+      h+='<div class="advice" style="background:'+TL2.bg+';color:#222"><b>2016 ACR/EULAR 疗效判定（TIS = '+r.tis+' 分 · '+TL2.name+'）：</b>'+(r.tg>=2?'患者达到中度及以上临床应答，当前免疫治疗方案有效，建议结合激素减量节奏持续监测肌力与肺/皮疹表现。':(r.tg===1?'患者达到轻度临床改善阈值，建议结合病程评估是否需继续观察起效或优化免疫抑制治疗。':'未达最小临床改善阈值（<'+(isJdm?30:20)+'分），建议排查难治性肌炎活动、感染/肿瘤诱因、激素性肌病或依从性因素，及时调整方案。'))+'</div>';
+    }else{
+      h+='<div class="sub">请完成 MMT-8 肌力或 IMACS 核心指标以生成个体化建议。</div>';
+    }
+    r.alerts.forEach(function(al){h+='<div class="alert">'+al+'</div>'});
+    h+='</div>';
+
+    // TIS Detailed 6-CSM table if any baseline filled
+    if(showI&&r.tisPairs>0){
+      var TL3=TIS_LEVELS[r.tg];
+      h+='<div class="card sec"><h3>📈 2016 ACR/EULAR TIS 分项赋分明细</h3>';
+      h+='<div class="kv"><span class="l">总改善评分 TIS（'+(isJdm?'幼年 JDM':'成人 DM/PM')+'标准）</span><b style="color:'+TL3.c+'">'+r.tis+' / 100 分 · '+TL3.short+'</b></div>';
+      r.csm.forEach(function(it){
+        if(it.ok){
+          var dir=it.pct>=0?('改善 '+f1(it.pct)+'%'):('恶化 '+f1(Math.abs(it.pct))+'%');
+          h+='<div class="kv"><span class="l">'+esc(it.n)+'（'+it.base+' → '+it.cur+'，'+dir+'）</span><b style="color:'+(it.pt>0?'var(--p)':'var(--mute)')+'">+'+it.pt+' / '+it.maxPt+'</b></div>';
+        }else{
+          h+='<div class="kv"><span class="l">'+esc(it.n)+'</span><span style="color:var(--faint)">未填完整（最高 '+it.maxPt+' 分）</span></div>';
+        }
+      });
+      h+='</div>';
+    }
+
+    // IMACS & MYOACT current summary
+    if(showI&&(r.phga!=null||r.ptga!=null||r.ext!=null||r.haq!=null||r.enzMult!=null)){
+      h+='<div class="card sec"><h3>🧪 IMACS 核心指标与肌外系统现况</h3>';
+      if(r.phga!=null)h+='<div class="kv"><span class="l">医师总体活动度 PhGA</span><b style="color:'+vColor(r.phga)+'">'+f1(r.phga)+' / 10</b></div>';
+      if(r.ptga!=null)h+='<div class="kv"><span class="l">患者总体活动度 PtGA</span><b style="color:'+vColor(r.ptga)+'">'+f1(r.ptga)+' / 10</b></div>';
+      if(r.ext!=null)h+='<div class="kv"><span class="l">肌外总体活动度 VAS</span><b style="color:'+vColor(r.ext)+'">'+f1(r.ext)+' / 10</b></div>';
+      if(r.haq!=null)h+='<div class="kv"><span class="l">日常功能指数 HAQ-DI</span><b>'+f2(r.haq)+' / 3.00</b></div>';
+      if(r.enzMult!=null)h+='<div class="kv"><span class="l">'+esc(r.enzName)+'（ULN '+r.enzUln+'）</span><b style="color:'+(r.enzMult>1?'#ea580c':'#16a34a')+'">'+r.enzVal+' U/L（'+f2(r.enzMult)+'×ULN）</b></div>';
+      MYO_DOMAINS.forEach(function(d){
+        var v=myo[d.k];
+        if(v!=null&&v>0){
+          h+='<div class="sysbar"><span class="n">'+d.n+'</span><span class="tr"><i style="width:'+(v*10)+'%;background:'+vColor(v)+'"></i></span><span class="pt" style="color:'+vColor(v)+'">'+f1(v)+'/10</span></div>';
+        }
+      });
+      h+='</div>';
+    }
+
+    // MMT-8 Muscle Group Bars
+    if(r.mFilled>0&&secMode!=='tis'){
+      h+='<div class="card sec"><h3>💪 MMT-8 各肌群肌力分布</h3>';
+      if(r.proxFilled===(bilateral?10:5)){
+        h+='<div class="kv" style="margin-bottom:4px"><span class="l">近端 5 肌群合计（炎性肌病核心受累区）</span><b>'+r.proxSum+' / '+r.proxMax+' 分（'+Math.round(r.proxSum/r.proxMax*100)+'%）</b></div>';
+      }
+      MUSCLES.forEach(function(m){
+        var nm=m.n.replace(/^\d+\.\s*/,'');
+        if(!bilateral||m.axial){
+          var v=mmtR[m.k];
+          if(v!=null)h+='<div class="sysbar"><span class="n">'+nm+'</span><span class="tr"><i style="width:'+(v*10)+'%;background:'+kColor(v)+'"></i></span><span class="pt" style="color:'+kColor(v)+'">'+v+'/10</span></div>';
+        }else{
+          var rv=mmtR[m.k], lv=mmtL[m.k];
+          if(rv!=null||lv!=null){
+            var s=(rv||0)+(lv||0), mn=Math.min(rv!=null?rv:10,lv!=null?lv:10);
+            h+='<div class="sysbar"><span class="n">'+nm+'</span><span class="tr"><i style="width:'+(s*5)+'%;background:'+kColor(mn)+'"></i></span><span class="pt" style="color:'+kColor(mn)+'">'+(rv!=null?rv:'-')+'/'+(lv!=null?lv:'-')+'</span></div>';
+          }
+        }
+      });
+      h+='</div>';
+    }
+
+    var canShare=!!navigator.share;
+    h+='<div class="actions"><button class="btn" id="saveBtn" type="button">💾 保存记录</button><button class="btn ghost" id="copyBtn" type="button">📋 复制报告</button>'+
+       (canShare?'<button class="btn line" id="shareBtn" type="button">↗ 分享</button>':'')+
+       '<button class="btn line" id="newBtn" type="button"'+(canShare?'':' style="grid-column:1/-1"')+'>↺ 新的评估</button></div>';
+    h+='<p class="disc">评估日期：'+esc(p.date||today())+(p.doc?' · 评估医师：'+esc(p.doc):'')+'<br>依据 IMACS 及 2016 ACR/EULAR 标准计算，仅供临床参考，不能替代医生判断。</p>';
+    $('sheetBody').innerHTML=h;
+
+    $('saveBtn').onclick=saveRecord;
+    $('copyBtn').onclick=function(){copy(reportText())};
+    if($('shareBtn'))$('shareBtn').onclick=function(){navigator.share({title:'特发性炎性肌病评估报告',text:reportText()}).catch(function(){})};
+    $('newBtn').onclick=function(){closeSheet();resetAll(true)};
+  }
+
+  function reportText(){
+    var r=last.r, p=last.p, L=['【特发性炎性肌病 (IIM) 临床评估报告】'];
+    if(p.name||p.sex||p.age)L.push('患者：'+[p.name,p.sex,p.age?p.age+'岁':''].filter(Boolean).join(' / ')+(p.stage?'（'+p.stage+'）':''));
+    if(p.sub||p.ab)L.push('亚型与抗体：'+[p.sub,p.ab].filter(Boolean).join(' · '));
+    if(p.id)L.push('病历号/ID：'+p.id);
+    L.push('评估日期：'+(p.date||today())+(p.doc?'　评估医师：'+p.doc:''));
+    L.push('————————————');
+    if(r.mmtScore!=null){
+      L.push('■ MMT-8 徒手肌力：'+r.mmtScore+' / '+r.mMax+' 分（'+f1(r.mmtPct)+'%，'+MMT_LEVELS[r.mg].name+'）');
+      if(r.weakList.length)L.push('  受累肌群（<10分）：'+r.weakList.map(function(w){return w.n+w.v+'分'}).join('，'));
+      else L.push('  各测试肌群均达 10/10 分（正常肌力）');
+    }
+    var im=[];
+    if(r.phga!=null)im.push('PhGA '+f1(r.phga)+'/10');
+    if(r.ptga!=null)im.push('PtGA '+f1(r.ptga)+'/10');
+    if(r.ext!=null)im.push('肌外总体VAS '+f1(r.ext)+'/10');
+    if(r.haq!=null)im.push('HAQ-DI '+f2(r.haq)+'/3.00');
+    if(r.enzMult!=null)im.push(r.enzType+' '+r.enzVal+' U/L ('+f2(r.enzMult)+'×ULN)');
+    if(im.length)L.push('■ IMACS 核心指标：'+im.join('，'));
+    var myoAct=[];
+    MYO_DOMAINS.forEach(function(d){if(myo[d.k]!=null&&myo[d.k]>0)myoAct.push(d.n.slice(2).trim()+' '+f1(myo[d.k])+'/10')});
+    if(myoAct.length)L.push('  MYOACT 肌外受累：'+myoAct.join('，'));
+    if(r.tisPairs>0){
+      L.push('■ 2016 ACR/EULAR 总改善评分 (TIS)：'+r.tis+' / 100 分（'+TIS_LEVELS[r.tg].name+(r.tisComplete?'':'，已算'+r.tisPairs+'/6项')+'）');
+      var pts=r.csm.filter(function(x){return x.ok}).map(function(x){return x.n.split(' ')[0]+'+'+x.pt});
+      if(pts.length)L.push('  TIS 赋分构成：'+pts.join('，'));
+    }
+    if(r.isInactive)L.push('■ 达标提示：符合临床非活动期/缓解参考目标');
+    L.push('————————————');
+    L.push('注：结果仅供临床参考，不能替代医生判断。');
+    return L.join('\n');
+  }
+
+  function copy(t){
+    var ok=function(){toast('报告已复制到剪贴板')};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99999);
+      try{document.execCommand('copy');ok()}catch(e){toast('复制失败，请手动复制')}document.body.removeChild(ta)}
+  }
+
+  function saveRecord(){
+    var r=last.r;
+    if(r.mmtScore==null&&r.phga==null&&r.ext==null&&r.tisPairs===0){
+      toast('请先完成 MMT-8 肌力、IMACS 指标或 TIS 评分再保存');return;
+    }
+    var h=store.get(K_HIST,[]);
+    h.push({
+      ts:Date.now(), date:last.p.date||today(), p:last.p, mode:secMode, bi:bilateral?1:0,
+      mmt:r.mmtScore, mmtMax:r.mMax, mmtPct:r.mmtPct!=null?Math.round(r.mmtPct*10)/10:null, mg:r.mg,
+      phga:r.phga, ptga:r.ptga, ext:r.ext, haq:r.haq,
+      enzType:r.enzType, enzVal:r.enzVal, enzUln:r.enzUln, enzMult:r.enzMult!=null?Math.round(r.enzMult*100)/100:null,
+      ag:r.ag, tis:r.tisPairs>0?r.tis:null, tisFull:r.tisComplete, tg:r.tg
+    });
+    store.set(K_HIST,h);toast('✅ 已保存到随访记录');
+    $('saveBtn').textContent='✓ 已保存';$('saveBtn').disabled=true;$('saveBtn').style.opacity=.6;
+  }
+
+  function openSheet(){buildResult();$('mask').classList.add('show');$('sheet').classList.add('show');$('sheetBody').scrollTop=0;document.body.classList.add('lock')}
+  function closeSheet(){$('mask').classList.remove('show');$('sheet').classList.remove('show');document.body.classList.remove('lock')}
+  $('resultBtn').onclick=openSheet;$('resultBtn2').onclick=openSheet;$('mask').onclick=closeSheet;$('closeSheet').onclick=closeSheet;
+
+  function resetAll(keepPatient){
+    MUSCLES.forEach(function(m){mmtR[m.k]=null;mmtL[m.k]=null});
+    MYO_DOMAINS.forEach(function(d){myo[d.k]=null});
+    HAQ_DOMAINS.forEach(function(d){haqItems[d.k]=null});
+    ['phga','ptga','ext','haq'].forEach(function(k){$('v_'+k).value='';$('r_'+k).value=0});
+    $('v_mmt_manual').value='';$('v_enz').value='';
+    if(!keepPatient){
+      PF.forEach(function(f){$('f_'+f).value=''});
+      $('f_date').value=today();
+      ['b_phga','b_ptga','b_mmt','b_ext','b_haq','b_enz'].forEach(function(k){$(k).value=''});
+    }
+    renderMmtList();renderMyo();renderHaq();update();saveDraft();
+    window.scrollTo({top:0,behavior:'smooth'});toast('已清空，可开始新的评估');
+  }
+  $('resetBtn').onclick=function(){if(confirm('确定清空当前所有评分与患者信息？'))resetAll(false)};
+
+  /* ================= 调取上次保存记录作为 TIS 基线 ================= */
+  function pkey(p){return (p&&((p.name||'未填写姓名')+(p.id?'（'+p.id+'）':'')))||'未填写姓名'}
+  $('fillBase').onclick=function(){
+    var p=patient(), k=pkey(p);
+    var allH=store.get(K_HIST,[]);
+    if(!allH.length){toast('本机暂无已保存的炎性肌病历史记录');return}
+    var h=(p.name||p.id)?allH.filter(function(r){return pkey(r.p)===k}):allH;
+    h.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts});
+    if(!h.length){toast('未找到患者「'+k+'」的历史记录');return}
+    var r=h[h.length-1];
+    if(r.bi!=null&&(!!r.bi)!==bilateral){
+      bilateral=!!r.bi;
+      document.querySelectorAll('#biSwitch button').forEach(function(x){x.classList.toggle('on',(x.getAttribute('data-bi')==='1')===bilateral)});
+      renderMmtList();
+    }
+    if(r.phga!=null)$('b_phga').value=r.phga;
+    if(r.ptga!=null)$('b_ptga').value=r.ptga;
+    if(r.mmt!=null)$('b_mmt').value=r.mmt;
+    if(r.ext!=null)$('b_ext').value=r.ext;
+    if(r.haq!=null)$('b_haq').value=r.haq;
+    if(r.enzType){enzType=r.enzType;if(r.enzUln)$('v_uln').value=r.enzUln;renderEnzPills()}
+    if(r.enzVal!=null)$('b_enz').value=r.enzVal;
+    update();saveDraft();
+    toast('已带入 '+r.date+' 记录作为基线');
+  };
+
+  /* ================= 历史记录与趋势图 ================= */
+  function renderHistory(){
+    var h=store.get(K_HIST,[]).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts});
+    var ks=[];h.forEach(function(r){var k=pkey(r.p);if(ks.indexOf(k)<0)ks.push(k)});
+    var f=$('patientFilter'),cur=f.value;if(ks.indexOf(cur)<0)cur='';
+    f.innerHTML='<option value="">全部患者（'+h.length+' 条）</option>'+ks.map(function(k){return '<option'+(k===cur?' selected':'')+'>'+esc(k)+'</option>'}).join('');
+    var list=cur?h.filter(function(r){return pkey(r.p)===cur}):h;
+    drawTrend(list);$('trendCount').textContent=list.length?'共 '+list.length+' 次':'';
+    if(!list.length){$('histList').innerHTML='<div class="empty"><div class="e">📭</div>暂无评估记录<br>完成评估后点击「保存记录」即可在此查看</div>';return}
+    $('histList').innerHTML=list.slice().reverse().map(function(r){
+      var mc=r.mmt!=null?MMT_LEVELS[r.mg||0].c:'#a39199';
+      var rc='#a39199', rLbl='PhGA', rVal='—';
+      if(r.tis!=null){rc=TIS_LEVELS[r.tg||0].c;rLbl='TIS';rVal=String(r.tis)}
+      else if(r.phga!=null){rc=ACT_LEVELS[r.ag||0].c;rLbl='PhGA';rVal=f1(r.phga)}
+      else if(r.ext!=null){rc=ACT_LEVELS[r.ag||0].c;rLbl='肌外';rVal=f1(r.ext)}
+      var sub=[r.date];
+      if(r.p&&r.p.sub)sub.push(r.p.sub.replace(/\s*\(.*\)/,''));
+      if(r.enzMult!=null)sub.push((r.enzType||'CK')+' '+f1(r.enzMult)+'×');
+      if(r.tis!=null)sub.push('TIS '+r.tis+'分');
+      return '<div class="hrow"><div class="hpair">'+
+        '<div class="hnum" style="background:'+mc+'"><small>MMT-8</small>'+(r.mmt!=null?(r.mmt+'/'+(r.mmtMax||80)):'—')+'</div>'+
+        '<div class="hnum" style="background:'+rc+'"><small>'+rLbl+'</small>'+rVal+'</div></div>'+
+        '<div class="hm"><div class="a">'+esc(pkey(r.p))+'</div><div class="b">'+esc(sub.join(' · '))+'</div></div>'+
+        '<button class="x" type="button" data-del="'+r.ts+'">🗑</button></div>';
+    }).join('');
+  }
+
+  function drawTrend(list){
+    var pts=list.slice(-12);
+    if(!pts.length){$('trend').innerHTML='<div class="empty" style="padding:20px">保存评估后显示 MMT-8 肌力百分比与 PhGA 活动度趋势曲线</div>';return}
+    var W=340,H=196,l=34,r=28,t=24,b=26,pad=18;
+    var yPct=function(v){return t+(H-t-b)*(1-v/100)}, yV=function(v){return t+(H-t-b)*(1-v/10)};
+    var x=function(i){return pts.length===1?(l+W-r)/2:(l+pad)+(W-l-r-pad*2)*i/(pts.length-1)};
+    var s='<svg viewBox="0 0 '+W+' '+H+'">';
+    s+='<circle cx="'+(l+4)+'" cy="10" r="4" fill="#be123c"/><text x="'+(l+12)+'" y="14" font-size="10.5" fill="#be123c" font-weight="600">MMT-8 肌力%（左轴）</text>';
+    s+='<circle cx="'+(l+132)+'" cy="10" r="4" fill="#4338ca"/><text x="'+(l+140)+'" y="14" font-size="10.5" fill="#4338ca" font-weight="600">PhGA 活动度（右轴 0-10）</text>';
+    [[0,60,'#dc2626'],[60,85,'#ea580c'],[85,100,'#16a34a']].forEach(function(bd){
+      s+='<rect x="'+l+'" y="'+yPct(bd[1])+'" width="'+(W-l-r)+'" height="'+(yPct(bd[0])-yPct(bd[1]))+'" fill="'+bd[2]+'" opacity=".07"/>';
+    });
+    [0,60,85,100].forEach(function(v){s+='<text x="'+(l-4)+'" y="'+(yPct(v)+3.5)+'" font-size="9.5" fill="#a39199" text-anchor="end">'+v+'%</text>'});
+    [0,5,10].forEach(function(v){s+='<text x="'+(W-r+4)+'" y="'+(yV(v)+3.5)+'" font-size="9.5" fill="#818cf8">'+v+'</text>'});
+
+    var mPts=[], vPts=[];
+    pts.forEach(function(p,i){
+      var pct=p.mmtPct!=null?p.mmtPct:(p.mmt!=null?(p.mmt/(p.mmtMax||80)*100):null);
+      if(pct!=null)mPts.push([x(i),yPct(pct),Math.round(pct)+'%',MMT_LEVELS[p.mg||0].c]);
+      var av=p.phga!=null?p.phga:p.ext;
+      if(av!=null)vPts.push([x(i),yV(av),f1(av)]);
+    });
+    if(mPts.length>1)s+='<polyline fill="none" stroke="#be123c" stroke-width="2.4" stroke-linejoin="round" points="'+mPts.map(function(a){return a[0]+','+a[1]}).join(' ')+'"/>';
+    if(vPts.length>1)s+='<polyline fill="none" stroke="#4338ca" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round" points="'+vPts.map(function(a){return a[0]+','+a[1]}).join(' ')+'"/>';
+    mPts.forEach(function(a){s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4.4" fill="#fff" stroke="'+a[3]+'" stroke-width="2.6"/><text x="'+a[0]+'" y="'+(a[1]-8)+'" font-size="9.5" font-weight="700" fill="#9f1239" text-anchor="middle">'+a[2]+'</text>'});
+    vPts.forEach(function(a){s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3.6" fill="#4338ca"/><text x="'+a[0]+'" y="'+(a[1]+13)+'" font-size="9.5" font-weight="600" fill="#4338ca" text-anchor="middle">'+a[2]+'</text>'});
+    pts.forEach(function(p,i){if(pts.length<=6||i%2===0||i===pts.length-1)s+='<text x="'+x(i)+'" y="'+(H-7)+'" font-size="10" fill="#a39199" text-anchor="middle">'+(p.date||'').slice(5)+'</text>'});
+    $('trend').innerHTML=s+'</svg>';
+  }
+
+  $('patientFilter').onchange=renderHistory;
+  $('histList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-del]');if(!b||!confirm('删除这条评估记录？'))return;
+    store.set(K_HIST,store.get(K_HIST,[]).filter(function(r){return String(r.ts)!==b.getAttribute('data-del')}));
+    renderHistory();
+  });
+  $('clearHist').onclick=function(){if(confirm('确定清空全部炎性肌病随访记录？此操作不可恢复。')){store.set(K_HIST,[]);renderHistory()}};
+
+  /* ================= 说明页表格与底部 Tab ================= */
+  $('guideKendallTable').innerHTML='<tr><th>Kendall</th><th>对应MRC</th><th>分级</th><th>肌力测试表现标准</th></tr>'+
+    KENDALL.slice().reverse().map(function(k){
+      return '<tr><td><b style="color:'+k.c+'">'+k.g+' 分</b></td><td>'+k.mrc+'</td><td style="white-space:nowrap"><span class="dotc" style="background:'+k.c+'"></span>'+k.lv+'</td><td>'+k.d+'</td></tr>';
+    }).join('');
+
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    var v=t.dataset.view;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});
+    ['assess','history','guide'].forEach(function(k){$('view-'+k).hidden=k!==v});
+    $('scorebar').hidden=v!=='assess';
+    $('app').style.paddingBottom=v==='assess'?'':'calc(76px + env(safe-area-inset-bottom))';
+    if(v==='history')renderHistory();window.scrollTo(0,0);
+  })});
+
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+
+  renderEnzPills();renderMmtList();renderMyo();renderHaq();applySecMode();
+
+  var gBase=(location.protocol==='file:')?'https://utyeudjgeusjd1.github.io':'';
+  document.querySelectorAll('.gnav a[data-slug]').forEach(function(a){
+    var s=a.getAttribute('data-slug'), u=gBase+(s?'/'+s+'/':'/');
+    a.setAttribute('href',u);
+    a.onclick=function(e){if(window.navigator.standalone){e.preventDefault();location.href=u}};
+  });
+  if(location.hash==='#history'){var ht=document.querySelector('.tab[data-view="history"]');if(ht)ht.click()}
+})();
+</script>
+</body>
+</html>
